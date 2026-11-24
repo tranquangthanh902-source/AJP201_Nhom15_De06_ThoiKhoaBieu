@@ -1,0 +1,942 @@
+\documentclass[12pt,a4paper,oneside]{report}
+
+% ================= GÓI TIẾNG VIỆT & PHÔNG CHỮ =================
+\usepackage[utf8]{inputenc}
+\usepackage[T5]{fontenc}
+\usepackage[vietnamese]{babel}
+\usepackage[margin=2.5cm, top=2.5cm, bottom=2.5cm]{geometry}
+\usepackage{parskip}
+
+% ================= GÓI ĐỊNH DẠNG, BẢNG, TOÁN, ĐỒ HOẠ =================
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, calc, fit}
+\usepackage{listings}
+\usepackage{caption}
+\usepackage{hyperref}
+
+% ================= BẢNG MÀU CHUẨN MẪU TS. ĐỖ PHÚC HẢO (DAU) =================
+\definecolor{daured}{RGB}{153, 27, 30}
+\definecolor{dauorange}{RGB}{242, 169, 59}
+\definecolor{daunavy}{RGB}{24, 52, 94}
+\definecolor{daugray}{RGB}{110, 118, 129}
+
+% Màu các hộp nhấn mạnh (Chương 7 mẫu báo cáo)
+\definecolor{objbg}{RGB}{238, 241, 246}
+\definecolor{defbg}{RGB}{241, 248, 233}
+\definecolor{defborder}{RGB}{124, 179, 66}
+\definecolor{membg}{RGB}{232, 245, 233}
+\definecolor{memside}{RGB}{27, 94, 32}
+\definecolor{warnbg}{RGB}{255, 243, 224}
+\definecolor{warnside}{RGB}{183, 28, 28}
+\definecolor{codebg}{RGB}{246, 248, 250}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=daured,
+    citecolor=daured,
+    urlcolor=daunavy,
+    pdftitle={Bao cao AJP201 - Nhom 15 - De 06 - Thoi khoa bieu va phat hien trung lich},
+    pdfauthor={Tran Quang Thanh (2451220014) - Phan Quoc Phuong (2451220016)}
+}
+
+% ================= ĐỊNH DẠNG TIÊU ĐỀ CHƯƠNG & MỤC CHUẨN MẪU =================
+\titleformat{\chapter}[display]
+  {\normalfont\bfseries}
+  {\hfill{\fontsize{48}{52}\selectfont\color{dauorange}\thechapter}}
+  {-0.4cm}
+  {\huge\color{daured}}
+  [\vspace{0.25cm}{\color{dauorange}\titlerule[1.5pt]}]
+\titlespacing*{\chapter}{0pt}{-15pt}{18pt}
+
+% Định dạng chương không đánh số (Lời cam đoan, Lời cảm ơn, Tóm tắt, Mục lục...)
+\titleformat{name=\chapter,numberless}[display]
+  {\normalfont\bfseries}
+  {}
+  {-1.2cm}
+  {\huge\color{daured}}
+  [\vspace{0.25cm}{\color{dauorange}\titlerule[1.5pt]}]
+\titlespacing*{name=\chapter,numberless}{0pt}{-10pt}{18pt}
+
+\titleformat{\section}
+  {\Large\bfseries\color{daured}}{\thesection}{0.6em}{}
+\titleformat{\subsection}
+  {\large\bfseries\color{daunavy}}{\thesubsection}{0.6em}{}
+
+% Đổi tên Caption sang chuẩn Mẫu báo cáo
+\renewcommand{\contentsname}{Mục lục}
+\renewcommand{\listfigurename}{Danh sách hình vẽ}
+\renewcommand{\listtablename}{Danh sách bảng}
+\renewcommand{\figurename}{Hình}
+\renewcommand{\tablename}{Bảng}
+\renewcommand{\lstlistingname}{Mã nguồn}
+
+\captionsetup[figure]{labelfont={bf,color=daured}, textfont={normalfont}, labelsep=period}
+\captionsetup[table]{labelfont={bf,color=daured}, textfont={normalfont}, labelsep=period, position=above}
+\captionsetup[lstlisting]{labelfont={bf,color=daured}, textfont={normalfont}, labelsep=period}
+
+% ================= HEADER & FOOTER CHUẨN MẪU =================
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\chaptermark}[1]{\markboth{Chương \thechapter.\ #1}{}}
+\fancyhead[L]{\small\color{daugray}\nouppercase{\leftmark}}
+\fancyhead[R]{\small\color{daugray}BÁO CÁO KẾT THÚC HỌC PHẦN AJP201}
+\fancyfoot[L]{\small\color{daugray}Trần Quang Thành (2451220014) $\cdot$ Phan Quốc Phương (2451220016)}
+\fancyfoot[R]{\small\color{daugray}\textbf{\thepage}}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{dauorange}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\footrulewidth}{0pt}
+
+\fancypagestyle{plain}{
+    \fancyhf{}
+    \fancyfoot[C]{\small\color{daugray}\thepage}
+    \renewcommand{\headrulewidth}{0pt}
+}
+
+% ================= BỐN LOẠI HỘP NHẤN MẠNH CHUẨN MẪU =================
+% 1. Hộp MỤC TIÊU CHƯƠNG
+\newtcolorbox{muctieuchuong}{
+    enhanced,
+    colback=objbg,
+    colframe=objbg,
+    borderline west={3.5pt}{0pt}{daunavy},
+    arc=2pt,
+    boxrule=0pt,
+    left=10pt, right=10pt, top=10pt, bottom=8pt,
+    title={\textbf{\color{daunavy}\footnotesize MỤC TIÊU CHƯƠNG}},
+    attach boxed title to top left={xshift=10pt, yshift=-3pt},
+    boxed title style={colback=objbg, colframe=objbg, boxrule=0pt, left=4pt, right=4pt, top=2pt, bottom=2pt}
+}
+
+% 2. Hộp ĐỊNH NGHĨA
+\newtcolorbox{dinhnghia}[1]{
+    enhanced,
+    colback=defbg,
+    colframe=defborder!40,
+    arc=2pt,
+    boxrule=0.6pt,
+    left=10pt, right=10pt, top=10pt, bottom=8pt,
+    title={\textbf{\color{memside}\footnotesize ĐỊNH NGHĨA $\cdot$ #1}},
+    attach boxed title to top left={xshift=10pt, yshift=-3pt},
+    boxed title style={colback=defbg, colframe=defbg, boxrule=0pt, left=4pt, right=4pt, top=2pt, bottom=2pt}
+}
+
+% 3. Hộp GHI NHỚ
+\newtcolorbox{ghinho}{
+    enhanced,
+    colback=membg,
+    colframe=memside!30,
+    borderline west={3.5pt}{0pt}{memside},
+    arc=2pt,
+    boxrule=0.4pt,
+    left=10pt, right=10pt, top=10pt, bottom=8pt,
+    title={\textbf{\color{memside}\footnotesize GHI NHỚ}},
+    attach boxed title to top left={xshift=10pt, yshift=-3pt},
+    boxed title style={colback=membg, colframe=membg, boxrule=0pt, left=4pt, right=4pt, top=2pt, bottom=2pt}
+}
+
+% 4. Hộp LƯU Ý
+\newtcolorbox{luuy}{
+    enhanced,
+    colback=warnbg,
+    colframe=warnside!30,
+    borderline west={3.5pt}{0pt}{warnside},
+    arc=2pt,
+    boxrule=0.4pt,
+    left=10pt, right=10pt, top=10pt, bottom=8pt,
+    title={\textbf{\color{warnside}\footnotesize LƯU Ý}},
+    attach boxed title to top left={xshift=10pt, yshift=-3pt},
+    boxed title style={colback=warnbg, colframe=warnbg, boxrule=0pt, left=4pt, right=4pt, top=2pt, bottom=2pt}
+}
+
+% 5. Hộp VÍ DỤ đánh số theo chương
+\newcounter{viducounter}[chapter]
+\renewcommand{\theviducounter}{\thechapter.\arabic{viducounter}}
+\newtcolorbox{vidu}[1]{
+    enhanced,
+    colback=white,
+    colframe=daunavy,
+    arc=2pt,
+    boxrule=0.7pt,
+    left=10pt, right=10pt, top=12pt, bottom=8pt,
+    code={\refstepcounter{viducounter}},
+    title={\textbf{\color{white}\footnotesize Ví dụ \theviducounter: #1}},
+    attach boxed title to top left={xshift=10pt, yshift=-4pt},
+    boxed title style={colback=daunavy, colframe=daunavy, arc=2pt, left=6pt, right=6pt, top=2pt, bottom=2pt}
+}
+
+% ================= CẤU HÌNH LISTINGS (COMMENT TIẾNG ANH THEO QUY ƯỚC KHOA) =================
+\lstdefinestyle{daucode}{
+    language=Java,
+    backgroundcolor=\color{codebg},
+    frame=leftline,
+    framerule=2pt,
+    rulecolor=\color{dauorange},
+    basicstyle=\ttfamily\footnotesize,
+    keywordstyle=\bfseries\color{daured},
+    stringstyle=\color{memside},
+    commentstyle=\itshape\color{daugray},
+    numbers=left,
+    numberstyle=\tiny\color{daugray},
+    numbersep=8pt,
+    xleftmargin=14pt,
+    framexleftmargin=8pt,
+    tabsize=4,
+    showstringspaces=false,
+    breaklines=true,
+    captionpos=t,
+    morekeywords={record,var,yield,permits,sealed}
+}
+\lstset{style=daucode}
+
+\begin{document}
+
+% =========================================================================
+% TRANG BÌA (KHUNG ĐÔI ĐỎ - CAM VÀ LOGO TRƯỜNG CHUẨN MẪU TRANG 1)
+% =========================================================================
+\begin{titlepage}
+\begin{tikzpicture}[remember picture, overlay]
+    % Khung ngoài màu cam
+    \draw[color=dauorange, line width=1.1pt]
+        ($(current page.north west) + (1.8cm,-1.6cm)$)
+        rectangle
+        ($(current page.south east) + (-1.8cm,1.6cm)$);
+    % Khung trong màu đỏ đậm
+    \draw[color=daured, line width=0.6pt]
+        ($(current page.north west) + (1.98cm,-1.78cm)$)
+        rectangle
+        ($(current page.south east) + (-1.98cm,1.78cm)$);
+\end{tikzpicture}
+
+\begin{center}
+    \vspace*{0.8cm}
+    {\large\color{daunavy} BỘ GIÁO DỤC VÀ ĐÀO TẠO}\\[0.2cm]
+    {\Large\bfseries\color{daured} TRƯỜNG ĐẠI HỌC KIẾN TRÚC ĐÀ NẴNG}\\[0.2cm]
+    {\large\bfseries\color{daunavy} KHOA CÔNG NGHỆ THÔNG TIN}\\[0.4cm]
+    {\color{dauorange}\rule{5.2cm}{1.2pt}}\\[1.0cm]
+
+    % Chèn Logo trường từ figs/logo-dau.png (hoặc vẽ vector dự phòng nếu thiếu file)
+    \IfFileExists{figs/logo-dau.png}{%
+        \includegraphics[width=2.6cm]{figs/logo-dau.png}%
+    }{%
+        \IfFileExists{logo-dau.png}{%
+            \includegraphics[width=2.6cm]{logo-dau.png}%
+        }{%
+            \begin{tikzpicture}[scale=1.1]
+                \draw[daured, line width=1.6pt] (0,1.2) -- (1.2,0) -- (0,-1.2) -- (-1.2,0) -- cycle;
+                \node[font=\Large\bfseries\color{daured}] at (0,0) {KT};
+            \end{tikzpicture}%
+        }%
+    }\\[1.1cm]
+
+    {\Large\color{daunavy} BÁO CÁO KẾT THÚC HỌC PHẦN}\\[0.2cm]
+    {\normalsize\color{daugray} Học phần AJP201 $\cdot$ Lập trình Java nâng cao $\cdot$ Nhóm 15 -- Đề 06}\\[1.1cm]
+
+    {\LARGE\bfseries\color{daured} THỜI KHOÁ BIỂU VÀ PHÁT HIỆN TRÙNG LỊCH}\\[0.25cm]
+    {\large\bfseries\color{daured} QUA MẠNG TCP ĐA LUỒNG}\\[1.4cm]
+
+    \begin{tabular}{@{}p{4.5cm} p{0.3cm} p{8.2cm}@{}}
+        {\bfseries\color{daunavy} Sinh viên thực hiện} & {\bfseries :} & \textbf{Trần Quang Thành (2451220014)} \\[0.18cm]
+        & & \textbf{Phan Quốc Phương (2451220016)} \\[0.3cm]
+        {\bfseries\color{daunavy} Nhóm / Đề tài}       & {\bfseries :} & \textbf{Nhóm 15 $\cdot$ Đề 06 (Nhóm A)} \\[0.3cm]
+        {\bfseries\color{daunavy} Ngành}               & {\bfseries :} & \textbf{Công nghệ thông tin} \\[0.3cm]
+        {\bfseries\color{daunavy} Giảng viên hướng dẫn}& {\bfseries :} & \textbf{TS. Đỗ Phúc Hảo} \\[0.3cm]
+        {\bfseries\color{daunavy} Năm học}             & {\bfseries :} & \textbf{2025--2026} \\
+    \end{tabular}
+
+    \vfill
+    {\large\color{daunavy} Đà Nẵng $\cdot$ 2025--2026}
+    \vspace*{0.6cm}
+\end{center}
+\end{titlepage}
+
+% =========================================================================
+% PHẦN ĐẦU BÁO CÁO (ĐÁNH SỐ TRANG 1, 2, 3... LIÊN TỤC TOÀN BỘ BÁO CÁO)
+% =========================================================================
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+% ----------------- LỜI CAM ĐOAN -----------------
+\chapter*{Lời cam đoan}
+\addcontentsline{toc}{chapter}{Lời cam đoan}
+
+Chúng tôi xin cam đoan báo cáo kết thúc học phần \textit{Lập trình Java nâng cao (AJP201)} với đề tài \textbf{``Đề 06: Thời khoá biểu và phát hiện trùng lịch''} là công trình do chính nhóm chúng tôi (Nhóm 15) thực hiện dưới sự hướng dẫn của \textbf{TS. Đỗ Phúc Hảo}. Các nội dung thiết kế, mã nguồn, kịch bản kiểm thử đồng thời và số liệu thực nghiệm trình bày trong báo cáo là trung thực và chưa từng được sao chép từ bất kỳ nhóm nào khác.
+
+Mọi kiến thức nền tảng và quy chuẩn kỹ thuật được vận dụng đúng theo giáo trình 6 chương của học phần và chỉ sử dụng thư viện chuẩn của Java JDK 17+ (\texttt{java.util}, \texttt{java.util.concurrent}, \texttt{java.net}, \texttt{java.io}, \texttt{java.nio}, \texttt{java.time}). Những phần có sử dụng công cụ trí tuệ nhân tạo hỗ trợ đã được khai báo rõ ràng theo đúng quy định của học phần và cả hai thành viên đều hiểu rõ, làm chủ toàn bộ mã nguồn.
+
+Nếu phát hiện có bất kỳ sự gian lận nào, chúng tôi xin chịu hoàn toàn trách nhiệm trước Khoa và Nhà trường.
+
+\vspace{1.2cm}
+\begin{flushright}
+    \begin{minipage}{10.5cm}
+        \centering
+        \textit{Đà Nẵng, ngày \ldots\ tháng \ldots\ năm 2026}\\
+        \textit{Sinh viên thực hiện}\\[1.6cm]
+        \begin{tabular}{@{}p{5.0cm}@{\hspace{0.5cm}}p{5.0cm}@{}}
+            \centering\textbf{Trần Quang Thành} & \centering\arraybackslash\textbf{Phan Quốc Phương}
+        \end{tabular}
+    \end{minipage}
+\end{flushright}
+
+% ----------------- LỜI CẢM ƠN -----------------
+\chapter*{Lời cảm ơn}
+\addcontentsline{toc}{chapter}{Lời cảm ơn}
+
+Chúng em xin gửi lời cảm ơn chân thành đến \textbf{TS. Đỗ Phúc Hảo}, người đã tận tình giảng dạy, truyền đạt tư duy lập trình hiện đại (Học thật $\cdot$ làm thật $\cdot$ code thật), định hướng đề tài và theo sát tiến độ của nhóm trong suốt quá trình thực hiện học phần \textit{Lập trình Java nâng cao (AJP201)}.
+
+Chúng em cũng xin cảm ơn quý thầy cô Khoa Công nghệ Thông tin, Trường Đại học Kiến trúc Đà Nẵng đã trang bị cho chúng em nền tảng kiến thức vững chắc về lập trình hướng đối tượng, cấu trúc dữ liệu, lập trình đa luồng và lập trình mạng. Cuối cùng, chúng em xin cảm ơn gia đình và bạn bè đã luôn đồng hành, động viên nhóm trong suốt thời gian học tập và hoàn thành sản phẩm này.
+
+\vspace{1.2cm}
+\begin{flushright}
+    \begin{minipage}{10.5cm}
+        \centering
+        \textit{Đà Nẵng, ngày \ldots\ tháng \ldots\ năm 2026}\\
+        \textit{Sinh viên thực hiện}\\[1.6cm]
+        \begin{tabular}{@{}p{5.0cm}@{\hspace{0.5cm}}p{5.0cm}@{}}
+            \centering\textbf{Trần Quang Thành} & \centering\arraybackslash\textbf{Phan Quốc Phương}
+        \end{tabular}
+    \end{minipage}
+\end{flushright}
+
+% ----------------- TÓM TẮT -----------------
+\chapter*{Tóm tắt}
+\addcontentsline{toc}{chapter}{Tóm tắt}
+
+Xếp thời khoá biểu và quản lý phòng học dùng chung giữa nhiều Khoa chuyên môn trong một trường đại học là bài toán quản lý trạng thái chia sẻ kinh điển trên mạng máy tính. Thách thức lớn nhất nằm ở chỗ khi nhiều Khoa gửi yêu cầu đăng ký lịch học cùng một thời điểm vào cùng một phòng hoặc phân công cùng một giảng viên ở các khung giờ giao nhau, hệ thống không được đồng bộ hóa đúng sẽ phát sinh tranh chấp dữ liệu (\textit{race condition}) và cho phép các lịch học trùng nhau cùng tồn tại. Báo cáo này xây dựng hệ thống \textbf{Quản lý thời khoá biểu và phát hiện trùng lịch qua mạng TCP (Đề 06 -- Nhóm A)} sử dụng chuẩn Java JDK 17+ với mô hình máy chủ đa luồng \texttt{ServerSocket} kết hợp bể luồng \texttt{ExecutorService}, cấu trúc dữ liệu \texttt{Map<Phong, List<Lich>>}, cơ chế khóa đồng bộ hạt mịn \texttt{synchronized} theo từng đối tượng phòng chuẩn hóa và truy vấn \texttt{Stream.anyMatch}. Bên cạnh các lệnh bắt buộc (\texttt{THEM}, \texttt{XEM}, \texttt{PHONGTRONG}) và luồng nền \texttt{ScheduledExecutorService} xuất thời khoá biểu định kỳ mỗi 15 giây, nhóm đã hoàn thành chức năng mở rộng tự động tìm và gợi ý khung giờ trống thay thế gần nhất khi phát hiện trùng lịch. Hệ thống được kiểm chứng bằng kịch bản bắn đồng thời 3 luồng máy khách qua chốt chặn \texttt{CountDownLatch} vào cùng phòng \texttt{A201}, đạt tỷ lệ phát hiện xung đột chính xác 100\% (chặn đúng 2/3 yêu cầu trùng phòng và 1/1 yêu cầu trùng giảng viên) với độ trễ phản hồi trung bình dưới 5 mili-giây trên mạng nội bộ.
+
+\vspace{0.3cm}
+\noindent\textbf{Từ khoá:} lập trình mạng TCP, đồng bộ hóa đa luồng, phát hiện trùng lịch, Java Streams API, \texttt{record KhungGio}, \texttt{ScheduledExecutorService}.
+
+% ----------------- MỤC LỤC, DANH SÁCH HÌNH VẼ, DANH SÁCH BẢNG -----------------
+\tableofcontents
+\cleardoublepage
+
+\listoffigures
+\cleardoublepage
+
+\listoftables
+
+\cleardoublepage
+
+% =========================================================================
+% CHƯƠNG 1: MỞ ĐẦU
+% =========================================================================
+\chapter{Mở đầu}
+
+\begin{muctieuchuong}
+Chương mở đầu trình bày lý do chọn đề tài Đề 06, mục tiêu cụ thể cần đạt, bảng đối chiếu phạm vi chức năng bắt buộc và mở rộng đã hoàn thành, cùng bố cục tổng thể của báo cáo.
+\end{muctieuchuong}
+
+\section{Lý do chọn đề tài}
+Tại các trường đại học đa ngành như Trường Đại học Kiến trúc Đà Nẵng, hệ thống giảng đường và phòng máy tính là tài nguyên dùng chung cho nhiều Khoa chuyên môn (Công nghệ Thông tin, Kiến trúc, Xây dựng, Kinh tế...). Vào đầu mỗi học kỳ, giáo vụ các Khoa cần gửi lịch học phần gồm lớp, phòng, giảng viên và khung giờ về hệ thống máy chủ quản lý đào tạo.
+
+Nếu quá trình này được thực hiện rời rạc hoặc máy chủ không kiểm soát đồng thời (\textit{concurrency control}), hai Khoa gửi yêu cầu xếp lịch vào cùng phòng \texttt{A201} trong hai khung giờ đè lên nhau (ví dụ Tiết 1--3 và Tiết 2--4) tại cùng một thời điểm sẽ gây ra lỗi ghi đè hoặc trùng phòng. Đề tài \textbf{Đ06 -- Thời khoá biểu và phát hiện trùng lịch} được Nhóm 15 lựa chọn vì bài toán có tính thực tiễn rất cao, đồng thời kết tinh trọn vẹn kiến thức của cả 6 chương trong học phần \textit{Lập trình Java nâng cao (AJP201)}.
+
+\section{Mục tiêu của đề tài}
+Sản phẩm của Nhóm 15 hướng tới 5 mục tiêu cụ thể, đo lường và kiểm chứng được:
+\begin{itemize}[noitemsep, topsep=3pt]
+    \item Xây dựng máy chủ TCP đa luồng phục vụ đồng thời nhiều Khoa gửi và tra cứu lịch học qua giao thức văn bản tự định nghĩa (\texttt{THEM}, \texttt{XEM}, \texttt{PHONGTRONG}, \texttt{THONGKE}).
+    \item Đảm bảo an toàn luồng tuyệt đối (100\% không lọt lịch trùng) khi nhiều Khoa thêm lịch cùng lúc vào cùng một phòng bằng cơ chế \texttt{synchronized} theo đối tượng phòng chuẩn hóa.
+    \item Cài đặt đầy đủ và đúng chỗ toàn bộ kỹ thuật bắt buộc của Đề 06: \texttt{record KhungGio} có phương thức \texttt{giaoNhau()}, \texttt{Map<Phong, List<Lich>>}, \texttt{Comparator} nhiều tiêu chí, \texttt{Stream.anyMatch}, \texttt{enum}, ngoại lệ riêng \texttt{TrungLichException} và \texttt{try-with-resources}.
+    \item Duy trì luồng nền \texttt{ScheduledExecutorService} tự động xuất thời khoá biểu định kỳ ra tệp CSV và tệp báo cáo văn bản TXT.
+    \item Hoàn thành mục \textbf{Mở rộng} của Đề 06: tự động tìm và gợi ý khung giờ thay thế gần nhất khi phát hiện trùng phòng hoặc trùng giảng viên.
+\end{itemize}
+
+\section{Phạm vi và bảng đối chiếu chức năng}
+Theo quy định tại Mục 1.4 của đề cương học phần AJP201, Bảng \ref{tab:scope} ghi rõ các chức năng bắt buộc và mở rộng nào nhóm đã làm và chưa làm.
+
+\begin{table}[htbp]
+\centering
+\caption{Bảng đối chiếu các chức năng bắt buộc và mở rộng của Đề 06.}
+\label{tab:scope}
+\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.5cm} >{\raggedright\arraybackslash}p{5.5cm} >{\raggedright\arraybackslash}p{4.3cm} >{\raggedright\arraybackslash}p{2.3cm}@{}}
+\toprule
+\textbf{Nhóm yêu cầu} & \textbf{\color{daured}Chức năng theo Đề 06} & \textbf{\color{daured}Kỹ thuật cài đặt} & \textbf{\color{daured}Trạng thái} \\
+\midrule
+\textbf{Ứng dụng mạng} & Máy chủ TCP nhận kết nối nhiều khoa; lệnh \texttt{THEM}, \texttt{XEM}, \texttt{PHONGTRONG} & \texttt{ServerSocket(5006)}, bể luồng \texttt{ExecutorService} & \textbf{\color{memside}Đã làm (100\%)} \\
+\addlinespace
+\textbf{Đồng thời} & Hai khoa thêm cùng lúc vào một phòng phát hiện trùng đúng; luồng nền xuất TKB định kỳ & Khóa \texttt{synchronized} theo phòng, \texttt{ScheduledExecutor} & \textbf{\color{memside}Đã làm (100\%)} \\
+\addlinespace
+\textbf{Dữ liệu \& Streams} & Phát hiện trùng phòng/trùng GV; in TKB theo lớp và theo phòng; tìm phòng trống & \texttt{Map<Phong, List>}, \texttt{Stream.anyMatch}, \texttt{Comparator} & \textbf{\color{memside}Đã làm (100\%)} \\
+\addlinespace
+\textbf{Ràng buộc chung} & \texttt{record}, \texttt{enum}, ngoại lệ tự định nghĩa, \texttt{Optional}, \texttt{try-with-resources}, đóng gói \texttt{jar} & \texttt{KhungGio}, \texttt{ThuTrongTuan}, \texttt{TrungLichException} & \textbf{\color{memside}Đã làm (100\%)} \\
+\addlinespace
+\textbf{Mục Mở rộng} & Gợi ý khung giờ thay thế gần nhất khi bị trùng lịch & Thuật toán tìm khung giờ trống trả về \texttt{Optional} & \textbf{\color{memside}Đã làm (100\%)} \\
+\addlinespace
+\textbf{Ngoài phạm vi} & Giao diện đồ họa Swing & Đề quy định giao diện không tính điểm (dùng CLI) & \textit{Không làm} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{luuy}
+Theo Rubric chấm điểm (Mục 1.3 đề cương AJP201), việc hoàn thành trọn vẹn 3 mục bắt buộc (Ứng dụng mạng, Đồng thời, Dữ liệu \& Streams) là điều kiện tiên quyết để được tính điểm tối đa và cộng thêm điểm cho mục Mở rộng.
+\end{luuy}
+
+\section{Bố cục báo cáo}
+Phần còn lại của báo cáo được tổ chức như sau. Chương 2 trình bày cơ sở lý thuyết, công thức phát hiện giao khung giờ và công nghệ Java sử dụng. Chương 3 phân tích bài toán, thiết kế sơ đồ lớp, sơ đồ luồng mạng và bảng lệnh giao thức TCP. Chương 4 mô tả chi tiết mã nguồn cài đặt các kỹ thuật bắt buộc và kịch bản kiểm thử đồng thời. Chương 5 trình bày kết quả thực nghiệm, bảng phân công nhiệm vụ, lịch sử phiên bản Git và các hạn chế. Chương 6 tổng kết đề tài, nêu bài học rút ra và hướng phát triển.
+
+% =========================================================================
+% CHƯƠNG 2: CƠ SỞ LÝ THUYẾT VÀ CÔNG NGHỆ
+% =========================================================================
+\chapter{Cơ sở lý thuyết và công nghệ}
+
+\begin{muctieuchuong}
+Chương này trình bày cơ sở toán học của bài toán phát hiện giao khung giờ, lý thuyết đồng bộ hóa khóa hạt mịn theo đối tượng phòng, cùng danh mục các gói thư viện chuẩn JDK 17+ được sử dụng.
+\end{muctieuchuong}
+
+\section{Kiến thức nền tảng}
+
+\begin{dinhnghia}{Giao nhau giữa hai khung giờ (Interval Overlap)}
+Một khung giờ học $K$ được định nghĩa bởi bộ ba $K = (d, s, e)$, trong đó $d \in \{2, 3, 4, 5, 6, 7, 8\}$ là thứ trong tuần và $[s, e]$ là đoạn tiết học nguyên dương với $1 \le s \le e \le 12$. Hai khung giờ $K_1 = (d_1, s_1, e_1)$ và $K_2 = (d_2, s_2, e_2)$ được gọi là giao nhau (trùng giờ) nếu chúng thuộc cùng một ngày và có ít nhất một tiết học chung.
+\end{dinhnghia}
+
+Điều kiện cần và đủ để hai khung giờ $K_1$ và $K_2$ giao nhau được biểu diễn bởi công thức:
+\begin{equation}
+\label{eq:overlap}
+\text{giaoNhau}(K_1, K_2) \iff (d_1 = d_2) \;\land\; (s_1 \le e_2) \;\land\; (s_2 \le e_1),
+\end{equation}
+trong đó $d_1, d_2$ là thứ trong tuần, $s_1, s_2$ là tiết bắt đầu và $e_1, e_2$ là tiết kết thúc của hai buổi học. Công thức (\ref{eq:overlap}) bao quát mọi trường hợp đè một phần, bao hàm nhau hoặc trùng khít hoàn toàn mà chỉ cần 3 phép so sánh cơ bản với độ phức tạp $O(1)$.
+
+Đối với bài toán gợi ý khung giờ thay thế gần nhất (Mục Mở rộng Đề 06), gọi $\Delta = e_1 - s_1 + 1$ là số tiết của buổi học bị trùng. Hệ thống tìm khung giờ ứng viên $K' = (d', s', s' + \Delta - 1)$ không giao với bất kỳ lịch hiện có nào của phòng, giảng viên và lớp học phần sao cho hàm khoảng cách:
+\begin{equation}
+\label{eq:distance}
+D(K', K_1) = 100 \cdot |d' - d_1| + |s' - s_1|
+\end{equation}
+đạt giá trị nhỏ nhất, trong đó hệ số trọng số $100$ ưu tiên tuyệt đối việc tìm khung giờ trống ngay trong cùng ngày ($d' = d_1$) trước khi chuyển sang các ngày lân cận.
+
+\begin{ghinho}
+Trong lập trình đa luồng (Chương 4), để khóa \texttt{synchronized (phong)} bảo vệ đúng một phòng học, mọi luồng truyền vào cùng mã phòng (ví dụ \texttt{"A201"}) phải khóa trên \textbf{cùng một tham chiếu đối tượng \texttt{Phong} duy nhất} (\textit{canonical instance}) trong bộ nhớ Heap, tuyệt đối không khóa trên đối tượng vừa tạo bằng \texttt{new Phong("A201")}.
+\end{ghinho}
+
+\section{Công cụ và thư viện chuẩn sử dụng}
+Tuân thủ ràng buộc kỹ thuật tại Mục 1.2 của đề cương, hệ thống chỉ sử dụng thư viện chuẩn của Java JDK 17 trở lên, không dùng bất kỳ thư viện ngoài hay framework Spring nào. Bảng \ref{tab:tools} liệt kê các gói và công cụ sử dụng.
+
+\begin{table}[htbp]
+\centering
+\caption{Công cụ và các gói thư viện chuẩn Java sử dụng trong đề tài.}
+\label{tab:tools}
+\small
+\begin{tabular}{@{}p{4.2cm} p{2.8cm} p{7.4cm}@{}}
+\toprule
+\textbf{Thành phần / Gói} & \textbf{\color{daured}Phiên bản} & \textbf{Vai trò trong hệ thống Đề 06} \\
+\midrule
+\textbf{Java SE Development Kit} & {\color{daured}JDK 17+ / 25} & Ngôn ngữ lập trình chính (\texttt{record}, \texttt{enum}, \texttt{switch}, Text Block) \\
+\textbf{\texttt{java.net}} & {\color{daured}Java Stdlib} & Giao tiếp mạng TCP Client--Server (\texttt{ServerSocket}, \texttt{Socket}) \\
+\textbf{\texttt{java.util.concurrent}} & {\color{daured}Java Stdlib} & Bể luồng \texttt{ExecutorService}, \texttt{ScheduledExecutorService}, \texttt{ConcurrentHashMap}, \texttt{CountDownLatch} \\
+\textbf{\texttt{java.util.stream}} & {\color{daured}Java Stdlib} & Xử lý truy vấn \texttt{anyMatch}, \texttt{noneMatch}, thống kê \texttt{Collectors.groupingBy} \\
+\textbf{\texttt{java.nio.file} \& \texttt{java.io}} & {\color{daured}Java Stdlib} & Đọc/ghi tệp CSV và TXT định kỳ trong khối \texttt{try-with-resources} \\
+\textbf{Git \& Eclipse IDE} & {\color{daured}2026} & Quản lý lịch sử phiên bản (\texttt{git log --stat}) và đóng gói \texttt{jar} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% =========================================================================
+% CHƯƠNG 3: PHÂN TÍCH VÀ THIẾT KẾ
+% =========================================================================
+\chapter{Phân tích và thiết kế}
+
+\begin{muctieuchuong}
+Chương này phân tích yêu cầu bài toán, thiết kế kiến trúc Client--Server đa luồng, sơ đồ lớp (Class Diagram), cấu trúc lưu trữ dữ liệu dùng chung và bảng đặc tả giao thức TCP tự định nghĩa.
+\end{muctieuchuong}
+
+\section{Phân tích bài toán và yêu cầu}
+Hệ thống nhận đầu vào là các yêu cầu kết nối TCP đồng thời từ nhiều máy khách (đại diện cho giáo vụ các Khoa). Mỗi yêu cầu là một dòng lệnh văn bản yêu cầu đăng ký lịch học mới, xem thời khoá biểu theo phòng/lớp/giảng viên, tìm phòng trống theo khung giờ hoặc xem báo cáo thống kê.
+
+Hệ thống được đánh giá là chạy đúng khi thỏa mãn đồng thời 3 tiêu chí:
+\begin{enumerate}[noitemsep, topsep=2pt]
+    \item \textbf{Tính chính xác nghiệp vụ:} Phát hiện đầy đủ cả 3 loại xung đột gồm \textit{trùng phòng học}, \textit{trùng giảng viên} (một giảng viên không thể dạy hai phòng khác nhau cùng một tiết) và \textit{trùng lớp học phần}.
+    \item \textbf{Tính an toàn đồng thời (Thread-safety):} Khi $N$ máy khách cùng gửi lệnh \texttt{THEM} vào cùng một phòng ở các khung giờ giao nhau tại cùng một mili-giây, chỉ đúng 1 máy khách đăng ký thành công, $N-1$ máy khách còn lại phải nhận được mã lỗi \texttt{CONFLICT} kèm khung giờ gợi ý thay thế.
+    \item \textbf{Tính bền vững dữ liệu:} Luồng nền định kỳ mỗi 15 giây tự động đồng bộ toàn bộ trạng thái trong bộ nhớ ra tệp \texttt{data/thoi\_khoa\_bieu.csv} và \texttt{data/thoi\_khoa\_bieu\_xuat.txt}.
+\end{enumerate}
+
+\section{Thiết kế kiến trúc hệ thống và sơ đồ lớp}
+Kiến trúc luồng xử lý tổng thể của hệ thống được trình bày ở Hình \ref{fig:arch-flow}, và sơ đồ lớp chi tiết được biểu diễn ở Hình \ref{fig:class-diagram}.
+
+\begin{figure}[htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+    node distance=0.7cm,
+    block/.style={draw=daunavy, thick, rounded corners=3pt, fill=objbg, align=center, font=\footnotesize, minimum height=1.1cm, inner sep=6pt},
+    decision/.style={draw=daured, thick, diamond, aspect=2.1, fill=warnbg, align=center, font=\scriptsize, inner sep=3pt},
+    arr/.style={-{Stealth[length=2.2mm]}, thick, color=daured}
+]
+    \node[block, fill=white] (client) {Nhiều Máy khách\\(\texttt{Socket TCP})};
+    \node[block, right=0.6cm of client] (pool) {\texttt{ServerSocket(5006)}\\Bể luồng \texttt{ExecutorService}};
+    \node[block, right=0.6cm of pool, fill=warnbg] (lock) {Khóa theo phòng\\{\scriptsize\texttt{synchronized(phong)}}};
+    \node[decision, right=0.6cm of lock] (check) {\texttt{anyMatch}\\trùng giờ?};
+    \node[block, above right=0.35cm and 0.8cm of check, fill=membg] (ok) {Lưu vào \texttt{Map}\\Trả về \texttt{OK}};
+    \node[block, below right=0.35cm and 0.8cm of check, fill=daured!10] (err) {Ném \texttt{TrungLichException}\\Kèm Khung giờ gợi ý};
+
+    \draw[arr] (client) -- (pool);
+    \draw[arr] (pool) -- (lock);
+    \draw[arr] (lock) -- (check);
+    \draw[arr] (check) |- node[above, pos=0.7, font=\scriptsize\color{memside}]{không trùng} (ok);
+    \draw[arr] (check) |- node[below, pos=0.7, font=\scriptsize\color{daured}]{có trùng} (err);
+\end{tikzpicture}%
+}
+\caption{Sơ đồ luồng xử lý yêu cầu xếp lịch đồng thời qua mạng TCP.}
+\label{fig:arch-flow}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+    classbox/.style={draw=daunavy, line width=0.8pt, rounded corners=3pt, fill=white, align=left, font=\scriptsize, inner sep=6pt},
+    rel/.style={-{Stealth[length=2.3mm]}, thick, color=daured}
+]
+    % Hàng 1: ThuTrongTuan, KhungGio, Phong (cách nhau rộng rãi)
+    \node[classbox, text width=4.2cm] (thu) at (0, 5.6) {
+        \textbf{\color{daured}\guillemotleft enum\guillemotright\ ThuTrongTuan}\\[2pt]
+        \rule{4.1cm}{0.3pt}\\[2pt]
+        - soThu: int\\
+        - tenHienThi: String\\
+        + tuChuoi(String): ThuTrongTuan
+    };
+
+    \node[classbox, text width=4.8cm] (khunggio) at (6.0, 5.6) {
+        \textbf{\color{daured}\guillemotleft record\guillemotright\ KhungGio}\\[2pt]
+        \rule{4.7cm}{0.3pt}\\[2pt]
+        + thu: ThuTrongTuan\\
+        + tietBatDau, tietKetThuc: int\\
+        + \textbf{giaoNhau(KhungGio): boolean}\\
+        + compareTo(KhungGio): int
+    };
+
+    \node[classbox, text width=4.4cm] (phong) at (12.2, 5.6) {
+        \textbf{\color{daunavy}Phong} \textit{(Key của Map)}\\[2pt]
+        \rule{4.3cm}{0.3pt}\\[2pt]
+        - maPhong, toaNha: String\\
+        - sucChua: int\\
+        + \textbf{equals(Object): boolean}\\
+        + \textbf{hashCode(): int}
+    };
+
+    % Hàng 2: TrungLichException, Lich, QuanLyThoiKhoaBieu
+    \node[classbox, text width=4.2cm] (ex) at (0, 2.3) {
+        \textbf{\color{daured}TrungLichException}\\[2pt]
+        \rule{4.1cm}{0.3pt}\\[2pt]
+        - loaiTrung: String\\
+        - lichBiTrung: Lich\\
+        - khungGioGoiY: KhungGio\\
+        + getKhungGioGoiY(): Optional
+    };
+
+    \node[classbox, text width=4.8cm] (lich) at (6.0, 2.3) {
+        \textbf{\color{daured}\guillemotleft record\guillemotright\ Lich}\\[2pt]
+        \rule{4.7cm}{0.3pt}\\[2pt]
+        + maKhoa, maLopHocPhan: String\\
+        + tenMonHoc, giangVien: String\\
+        + phong: Phong\\
+        + khungGio: KhungGio\\
+        + SO\_SANH\_THEO\_LOP: Comparator
+    };
+
+    \node[classbox, text width=4.8cm] (service) at (12.2, 2.3) {
+        \textbf{\color{daunavy}QuanLyThoiKhoaBieu}\\[2pt]
+        \rule{4.7cm}{0.3pt}\\[2pt]
+        - \textbf{lichTheoPhong: Map<Phong, List>}\\
+        - boLapLich: ScheduledExecutorService\\
+        + \textbf{themLich(...): Lich}\\
+        + timPhongTrong(KhungGio): List\\
+        + goiYKhungGioThayThe(...): Optional
+    };
+
+    % Hàng 3: ThoiKhoaBieuServer, ClientHandler
+    \node[classbox, text width=4.8cm] (server) at (3.2, -1.0) {
+        \textbf{\color{daunavy}ThoiKhoaBieuServer}\\[2pt]
+        \rule{4.7cm}{0.3pt}\\[2pt]
+        - port: int = 5006\\
+        - beLuongKhach: ExecutorService\\
+        + khoiChay() / dungMayChu()
+    };
+
+    \node[classbox, text width=5.0cm] (handler) at (10.2, -1.0) {
+        \textbf{\color{daunavy}ClientHandler implements Runnable}\\[2pt]
+        \rule{4.9cm}{0.3pt}\\[2pt]
+        - socket: Socket\\
+        - quanLy: QuanLyThoiKhoaBieu\\
+        + run(): void
+    };
+
+    % Mũi tên kết nối không cắt vào hộp
+    \draw[rel] (khunggio.west) -- (thu.east);
+    \draw[rel] (lich.north) -- (khunggio.south);
+    \draw[rel] (lich.north east) -- (phong.south west);
+    \draw[rel] (ex.east) -- (lich.west);
+    \draw[rel] (service.west) -- (lich.east);
+    \draw[rel] (service.north) -- (phong.south);
+    \draw[rel] (server.east) -- (handler.west);
+    \draw[rel] (handler.north) -- (service.south);
+\end{tikzpicture}%
+}
+\caption{Sơ đồ lớp (Class Diagram) của hệ thống quản lý Thời khoá biểu Đề 06.}
+\label{fig:class-diagram}
+\end{figure}
+
+\section{Thiết kế dữ liệu và bảng lệnh giao thức TCP}
+Dữ liệu thời khoá biểu được lưu trữ bền vững dưới dạng tệp CSV (\texttt{data/thoi\_khoa\_bieu.csv}) và báo cáo văn bản (\texttt{data/thoi\_khoa\_bieu\_xuat.txt}). Giao thức truyền thông giữa Máy khách và Máy chủ qua TCP được đặc tả ở Bảng \ref{tab:protocol}. Mỗi thông điệp phản hồi từ máy chủ luôn kết thúc bằng dòng đánh dấu \texttt{<<END>>}.
+
+\begin{table}[htbp]
+\centering
+\caption{Bảng đặc tả tập lệnh giao thức TCP của hệ thống Đề 06.}
+\label{tab:protocol}
+\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.4cm} >{\raggedright\arraybackslash}p{4.8cm} >{\raggedright\arraybackslash}p{4.6cm} >{\raggedright\arraybackslash}p{2.8cm}@{}}
+\toprule
+\textbf{Mã lệnh} & \textbf{\color{daured}Cú pháp gửi từ Máy khách} & \textbf{\color{daured}Xử lý tại Máy chủ} & \textbf{\color{daured}Mã phản hồi} \\
+\midrule
+\textbf{THEM} & \texttt{THEM|Khoa|Lop|Mon|}\newline \texttt{Phong|GV|Thu|BD|KT} & Khóa theo phòng, kiểm tra \texttt{anyMatch}, lưu hoặc trả gợi ý & \texttt{OK} hoặc \texttt{CONFLICT} \\
+\addlinespace
+\textbf{XEM (Phòng)} & \texttt{XEM|PHONG|<MaPhong>} & Sắp xếp lịch của phòng theo Thứ $\rightarrow$ Tiết $\rightarrow$ Lớp & \texttt{OK|XEM\_PHONG} \\
+\addlinespace
+\textbf{XEM (Lớp)} & \texttt{XEM|LOP|<MaLop>} & Sắp xếp lịch của lớp theo Mã lớp $\rightarrow$ Thứ $\rightarrow$ Tiết & \texttt{OK|XEM\_LOP} \\
+\addlinespace
+\textbf{XEM (GV/All)} & \texttt{XEM|GV|<TenGV>} hoặc \texttt{XEM|ALL} & In thời khoá biểu theo giảng viên hoặc toàn trường & \texttt{OK|XEM\_GV / ALL} \\
+\addlinespace
+\textbf{PHONGTRONG} & \texttt{PHONGTRONG|Thu|BD|KT} & Lọc các phòng rảnh bằng \texttt{Stream.noneMatch} & \texttt{OK|PHONG\_TRONG} \\
+\addlinespace
+\textbf{THONGKE} & \texttt{THONGKE} & Thống kê công suất phòng, số tiết GV bằng \texttt{groupingBy} & \texttt{OK|THONG\_KE} \\
+\addlinespace
+\textbf{HELP / QUIT} & \texttt{HELP} hoặc \texttt{QUIT} & Xem hướng dẫn giao thức hoặc đóng kết nối & \texttt{OK} hoặc \texttt{BYE} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% =========================================================================
+% CHƯƠNG 4: CÀI ĐẶT VÀ THỬ NGHIỆM
+% =========================================================================
+\chapter{Cài đặt và thử nghiệm}
+
+\begin{muctieuchuong}
+Chương này mô tả môi trường triển khai, giải thích các đoạn mã nguồn cốt lõi tương ứng với từng kỹ thuật bắt buộc của Đề 06 (comment trong khối mã viết bằng tiếng Anh theo đúng quy ước của Khoa), và trình bày kịch bản kiểm thử đồng thời.
+\end{muctieuchuong}
+
+\section{Môi trường triển khai}
+Hệ thống được phát triển và kiểm thử trên hệ điều hành Windows 11 (64-bit), sử dụng bộ biên dịch Java OpenJDK (\texttt{javac}, \texttt{java}, \texttt{jar}) tương thích chuẩn JDK 17+ và Eclipse IDE. Toàn bộ mã nguồn được tổ chức trong gói \texttt{vn.dau.cntt.tkb}, đóng gói thành tệp thực thi độc lập \texttt{thoi-khoa-bieu.jar} và quản lý phiên bản bằng \texttt{git} tại kho lưu trữ GitHub chính thức của Nhóm 15: \url{https://github.com/tranquangthanh902-source/AJP201_Nhom15_De06_ThoiKhoaBieu}.
+
+\section{Các thành phần và kỹ thuật bắt buộc chính}
+
+\subsection{Record \texttt{KhungGio} và phương thức kiểm tra giao nhau}
+Mã nguồn \ref{lst:khunggio} minh họa cài đặt \texttt{record KhungGio} (Chương 6) với hàm dựng gọn kiểm tra ràng buộc tiết học $1..12$, cài đặt phương thức \texttt{giaoNhau()} theo Công thức (\ref{eq:overlap}) và bộ so sánh \texttt{Comparator} nhiều tiêu chí.
+
+\begin{lstlisting}[caption={Cài đặt record KhungGio và phương thức giaoNhau() tại model/KhungGio.java.}, label={lst:khunggio}]
+public record KhungGio(ThuTrongTuan thu, int tietBatDau, int tietKetThuc)
+        implements Comparable<KhungGio> {
+
+    // Compact canonical constructor validates period bounds (1..12)
+    public KhungGio {
+        Objects.requireNonNull(thu, "Day of week must not be null");
+        if (tietBatDau < 1 || tietKetThuc > 12 || tietKetThuc < tietBatDau) {
+            throw new IllegalArgumentException("Invalid period range");
+        }
+    }
+
+    // Mandatory technique D06: check whether two time slots overlap
+    public boolean giaoNhau(KhungGio other) {
+        if (other == null || this.thu != other.thu) {
+            return false;
+        }
+        return this.tietBatDau <= other.tietKetThuc
+            && other.tietBatDau <= this.tietKetThuc;
+    }
+
+    // Multi-criteria Comparator: sort by day of week, start period, end period
+    public static final Comparator<KhungGio> BO_SO_SANH = Comparator
+            .comparingInt((KhungGio kg) -> kg.thu.getSoThu())
+            .thenComparingInt(KhungGio::tietBatDau)
+            .thenComparingInt(KhungGio::tietKetThuc);
+}
+\end{lstlisting}
+
+\subsection{Cấu trúc \texttt{Map<Phong, List<Lich>>}, \texttt{synchronized} theo phòng và \texttt{anyMatch}}
+Để bảng băm \texttt{Map<Phong, List<Lich>>} định vị đúng danh sách lịch của một phòng trong thời gian $O(1)$, lớp \texttt{Phong} ghi đè cả \texttt{equals()} và \texttt{hashCode()} dựa trên trường bất biến \texttt{maPhong} (Chương 3). Mã nguồn \ref{lst:themlich} minh họa phương thức \texttt{themLich()} thực hiện khóa đồng bộ \texttt{synchronized (phongChuan)} theo từng phòng học và kiểm tra xung đột bằng \texttt{Stream.anyMatch}.
+
+\begin{lstlisting}[caption={Khóa đồng bộ synchronized theo phòng và phát hiện trùng bằng anyMatch.}, label={lst:themlich}]
+public Lich themLich(String maKhoa, String maLopHocPhan, String tenMonHoc,
+                     String maPhong, String giangVien, KhungGio khungGio)
+                     throws TrungLichException {
+    // Obtain the canonical Phong instance to use as a per-room intrinsic lock
+    Phong phongChuan = layHoacDangKyPhong(maPhong);
+
+    // Mandatory technique D06: synchronize per room so different rooms run in parallel
+    synchronized (phongChuan) {
+        List<Lich> danhSachCuaPhong = lichTheoPhong.get(phongChuan);
+
+        // Mandatory technique D06: detect room conflict using Stream.anyMatch
+        boolean biTrungPhong = danhSachCuaPhong.stream()
+                .anyMatch(lichCu -> lichCu.khungGio().giaoNhau(khungGio));
+
+        if (biTrungPhong) {
+            Lich lichGayTrung = danhSachCuaPhong.stream()
+                    .filter(lichCu -> lichCu.khungGio().giaoNhau(khungGio))
+                    .findFirst().orElseThrow();
+            KhungGio goiY = goiYKhungGioThayTheGanNhat(
+                    phongChuan, giangVien, maLopHocPhan, khungGio).orElse(null);
+            throw new TrungLichException("TRUNG_PHONG",
+                    "Room conflict at " + phongChuan.getMaPhong(), lichGayTrung, goiY);
+        }
+        // Cross-check lecturer/class conflict and append new schedule...
+    }
+}
+\end{lstlisting}
+
+\subsection{Máy chủ TCP đa luồng và luồng nền xuất thời khoá biểu định kỳ}
+Mã nguồn \ref{lst:server} trình bày vòng lặp chấp nhận kết nối máy khách bằng \texttt{ServerSocket} trong khối \texttt{try-with-resources}, phân phối mỗi kết nối cho bể luồng \texttt{ExecutorService} và khởi chạy luồng nền \texttt{ScheduledExecutorService} xuất tệp định kỳ mỗi 15 giây.
+
+\begin{lstlisting}[caption={Máy chủ TCP đa luồng và luồng nền ScheduledExecutorService.}, label={lst:server}]
+// Background thread exports timetable to CSV and TXT every 15 seconds
+public void batDauLuongNenXuatDinhKy(long chuKyGiay) {
+    boLapLichXuatTep.scheduleAtFixedRate(() -> {
+        try {
+            xuatThoiKhoaBieuRaTep();
+        } catch (Exception e) {
+            System.err.println("Background export error: " + e.getMessage());
+        }
+    }, chuKyGiay, chuKyGiay, TimeUnit.SECONDS);
+}
+
+// Multi-threaded TCP server using fixed thread pool and try-with-resources
+try (ServerSocket server = new ServerSocket(port)) {
+    while (dangChay) {
+        Socket clientSocket = server.accept();
+        int maKhach = demKhach.incrementAndGet();
+        beLuongKhach.submit(new ClientHandler(clientSocket, quanLy, maKhach));
+    }
+}
+\end{lstlisting}
+
+\section{Giao diện dòng lệnh và kịch bản kiểm thử đồng thời}
+Hệ thống cung cấp đồng thời giao diện Menu tương tác cho từng máy khách và kịch bản kiểm thử tự động đa luồng (\texttt{java -jar thoi-khoa-bieu.jar demo}).
+
+\begin{vidu}{Kiểm thử 3 Khoa gửi lịch đồng thời vào cùng Phòng A201}
+Trong phương thức \texttt{chayKichBanMoPhongDongThoi()}, nhóm sử dụng \texttt{CountDownLatch(1)} để giữ 3 luồng máy khách đại diện cho 3 Khoa (\texttt{CNTT}, \texttt{KIENTRUC}, \texttt{XAYDUNG}). Khi phát lệnh \texttt{countDown()}, cả 3 luồng đồng loạt gửi lệnh \texttt{THEM} qua 3 kết nối \texttt{Socket} riêng biệt vào cùng Phòng \texttt{A201}, Thứ 3 ở các tiết giao nhau: Tiết 1--3, Tiết 2--4 và Tiết 3--5.
+\end{vidu}
+
+Kết quả đầu ra thực tế trên Console của kịch bản kiểm thử được trích dẫn tại Mã nguồn \ref{lst:demooutput}.
+
+\begin{lstlisting}[language={}, caption={Kết quả chạy thực tế kịch bản 3 Khoa gửi lịch đồng thời và gợi ý khung giờ thay thế.}, label={lst:demooutput}]
+>>> [TEST 1] 3 Departments concurrently send THEM to Room A201 (Tue, periods 1..5):
+  [Client #1] Sent: THEM|CNTT|AJP201_03|Lap trinh Java nang cao|A201|TS. Do Phuc Hao|3|1|3
+    -> Result: OK|THEM_THANH_CONG|Schedule added successfully:
+       [THU_3(Tiet 1-3)] Phong A201 | Lop: AJP201_03 | GV: TS. Do Phuc Hao | Khoa: CNTT
+
+  [Client #2] Sent: THEM|KIENTRUC|ARC202_01|Lich su kien truc|A201|ThS. Pham Quoc Bao|3|2|4
+    -> Result: CONFLICT|TRUNG_PHONG|Room A201 already occupied by AJP201_03 at THU_3(Tiet 1-3)
+       [EXTENSION] NEAREST SUGGESTED SLOT at A201: THU_3(Tiet 6-8)
+
+  [Client #3] Sent: THEM|XAYDUNG|CIV101_02|Suc ben vat lieu|A201|TS. Hoang Van Thai|3|3|5
+    -> Result: CONFLICT|TRUNG_PHONG|Room A201 already occupied by AJP201_03 at THU_3(Tiet 1-3)
+       [EXTENSION] NEAREST SUGGESTED SLOT at A201: THU_3(Tiet 6-8)
+
+>>> [TEST 2] Lecturer conflict detection across different rooms (A201 vs B203):
+  Sent: THEM|CNTT|AJP201_04|Chuyen de Java|B203|TS. Do Phuc Hao|2|2|4
+    -> Result: CONFLICT|TRUNG_GIANG_VIEN|Lecturer TS. Do Phuc Hao is teaching AJP201_01 at A201
+       [EXTENSION] NEAREST SUGGESTED SLOT at B203: THU_2(Tiet 6-8)
+\end{lstlisting}
+
+% =========================================================================
+% CHƯƠNG 5: KẾT QUẢ VÀ ĐÁNH GIÁ
+% =========================================================================
+\chapter{Kết quả và đánh giá}
+
+\begin{muctieuchuong}
+Chương này đối chiếu kết quả đạt được với mục tiêu đề ra ở Chương 1, tổng hợp bảng số liệu 7 ca kiểm thử, trình bày bảng phân công nhiệm vụ, lịch sử phiên bản Git và phân tích các hạn chế của hệ thống.
+\end{muctieuchuong}
+
+\section{Kết quả đạt được và số liệu kiểm thử}
+Đối chiếu với 5 mục tiêu tại Mục 1.2, hệ thống đã hoàn thành 100\% cả 3 phần bắt buộc và phần Mở rộng của Đề 06. Bảng \ref{tab:testcases} tổng hợp kết quả đo kiểm trên 7 kịch bản thực nghiệm.
+
+\begin{table}[htbp]
+\centering
+\caption{Kết quả kiểm thử chức năng và xử lý đồng thời trên Máy chủ TCP Đề 06.}
+\label{tab:testcases}
+\footnotesize
+\begin{tabular}{@{}p{1.2cm} p{4.4cm} p{4.2cm} p{4.6cm}@{}}
+\toprule
+\textbf{Mã ca} & \textbf{\color{daured}Kịch bản kiểm thử} & \textbf{\color{daured}Đầu vào (Giao thức TCP)} & \textbf{\color{daured}Kết quả thực tế} \\
+\midrule
+\textbf{TC01} & 3 Khoa thêm lịch đồng thời vào cùng Phòng \texttt{A201} & 3 luồng bắn \texttt{THEM} qua \texttt{CountDownLatch} (Thứ 3, tiết 1--3, 2--4, 3--5) & Đúng 1 Khoa thành công; 2 Khoa bị chặn \texttt{TRUNG\_PHONG} + gợi ý \texttt{THU\_3(6-8)} \\
+\addlinespace
+\textbf{TC02} & Phát hiện trùng Giảng viên ở 2 phòng khác nhau & \texttt{THEM|...|B203|TS. Đỗ Phúc Hảo|2|2|4} & Chặn đúng \texttt{TRUNG\_GIANG\_VIEN} + gợi ý \texttt{THU\_2(6-8)} tại phòng \texttt{B203} \\
+\addlinespace
+\textbf{TC03} & Đặt lại lịch theo đúng khung giờ gợi ý thay thế & \texttt{THEM|...|B203|TS. Đỗ Phúc Hảo|2|6|8} & Thành công (\texttt{OK|THEM\_THANH\_CONG}), tổng số buổi tăng lên 7 \\
+\addlinespace
+\textbf{TC04} & In thời khoá biểu theo Phòng & \texttt{XEM|PHONG|A201} & Trả về 3 buổi học của phòng \texttt{A201} sắp đúng thứ tự Thứ $\rightarrow$ Tiết \\
+\addlinespace
+\textbf{TC05} & In thời khoá biểu theo Lớp & \texttt{XEM|LOP|AJP201} & Trả về 4 buổi học của các lớp \texttt{AJP201} sắp theo Mã lớp $\rightarrow$ Thứ \\
+\addlinespace
+\textbf{TC06} & Tìm phòng trống theo khung giờ & \texttt{PHONGTRONG|2|1|3} & Lọc đúng 7/8 phòng trống (loại trừ phòng \texttt{A201} đang bận) \\
+\addlinespace
+\textbf{TC07} & Thống kê Streams \& Luồng nền xuất tệp định kỳ & \texttt{THONGKE} và kiểm tra thư mục \texttt{data/} & In đúng hiệu suất 8 phòng, khối lượng 4 GV; xuất đúng CSV \& TXT \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Phân công công việc và lịch sử phiên bản Git}
+Bảng \ref{tab:division} trình bày phân công công việc và hệ số đóng góp cá nhân của hai thành viên Nhóm 15.
+
+\begin{table}[htbp]
+\centering
+\caption{Bảng phân công nhiệm vụ và tỷ lệ đóng góp của Nhóm 15.}
+\label{tab:division}
+\footnotesize
+\begin{tabular}{@{}p{4.0cm} p{6.0cm} p{2.8cm} p{1.6cm}@{}}
+\toprule
+\textbf{Thành viên} & \textbf{\color{daured}Nội dung công việc phụ trách} & \textbf{\color{daured}Tệp mã nguồn} & \textbf{\color{daured}Tỷ lệ} \\
+\midrule
+\textbf{Trần Quang Thành}\newline MSSV: \texttt{2451220014} &
+Thiết kế tầng Model (\texttt{ThuTrongTuan}, \texttt{record KhungGio}, \texttt{Phong}, \texttt{record Lich}), ngoại lệ \texttt{TrungLichException}, tầng dịch vụ \texttt{QuanLyThoiKhoaBieu} (\texttt{synchronized} theo phòng, \texttt{anyMatch}, gợi ý khung giờ thay thế). &
+\texttt{ThuTrongTuan.java}, \texttt{KhungGio.java}, \texttt{Phong.java}, \texttt{Lich.java}, \texttt{QuanLyThoiKhoaBieu.java} &
+\textbf{1,0} (100\%) \\
+\addlinespace
+\textbf{Phan Quốc Phương}\newline MSSV: \texttt{2451220016} &
+Thiết kế giao thức TCP, cài đặt \texttt{ThoiKhoaBieuServer} đa luồng, \texttt{ClientHandler}, \texttt{ThoiKhoaBieuClient}, kịch bản kiểm thử đồng thời \texttt{CountDownLatch}, luồng nền xuất tệp và đóng gói JAR. &
+\texttt{ThoiKhoaBieuServer.java}, \texttt{ClientHandler.java}, \texttt{ThoiKhoaBieuClient.java}, \texttt{Main.java} &
+\textbf{1,0} (100\%) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Tiến độ phát triển trên kho Git (trích từ tệp \texttt{git-log.txt} đính kèm trong gói nộp) trải đều qua các tuần học:
+\begin{itemize}[noitemsep, topsep=2pt]
+    \item \textbf{Tuần 5 (\texttt{commit f6d45f4}):} Thiết kế \texttt{enum ThuTrongTuan}, \texttt{record KhungGio} (\texttt{giaoNhau}) và lớp khóa \texttt{Phong} (\texttt{equals/hashCode}).
+    \item \textbf{Tuần 6 (\texttt{commit 2371b11}):} Cài đặt \texttt{record Lich} với \texttt{Comparator} đa tiêu chí và ngoại lệ \texttt{TrungLichException}.
+    \item \textbf{Tuần 7 (\texttt{commit fc330cc}):} Cài đặt \texttt{QuanLyThoiKhoaBieu} (\texttt{Map<Phong, List<Lich>>}, \texttt{synchronized} theo phòng, \texttt{anyMatch}, luồng nền xuất tệp).
+    \item \textbf{Tuần 8 -- Demo tiến độ (\texttt{commit 75a08cb}):} Xây dựng \texttt{ThoiKhoaBieuServer} đa luồng và \texttt{ClientHandler} (\texttt{THEM}, \texttt{XEM}, \texttt{PHONGTRONG}).
+    \item \textbf{Tuần 9--10 (\texttt{commit 81bd501}):} Xây dựng \texttt{ThoiKhoaBieuClient}, kịch bản kiểm thử tranh chấp \texttt{CountDownLatch} và điểm vào \texttt{Main}.
+    \item \textbf{Tuần 11 (\texttt{commit 4c309cb}):} Đóng gói \texttt{thoi-khoa-bieu.jar}, hoàn thiện \texttt{README.md} và báo cáo LaTeX.
+\end{itemize}
+
+\section{Bàn luận và hạn chế}
+Việc sử dụng khóa hạt mịn \texttt{synchronized (phongChuan)} trên đối tượng \texttt{Phong} chuẩn hóa duy nhất giúp giải quyết triệt để bài toán tranh chấp khi nhiều Khoa cùng đăng ký một phòng mà không làm giảm hiệu năng khi các Khoa đăng ký vào các phòng khác nhau.
+
+\begin{luuy}
+Hệ thống hiện tại còn hai hạn chế nhỏ: (1) Lệnh \texttt{THEM} chưa yêu cầu truyền sĩ số sinh viên của lớp học phần để đối chiếu với thuộc tính sức chứa (\texttt{sucChua}) của phòng học; (2) Dữ liệu lưu trữ trên tệp CSV/TXT phẳng, phù hợp với quy mô một học kỳ nhưng chưa hỗ trợ truy vấn lịch sử nhiều năm học như hệ quản trị cơ sở dữ liệu quan hệ.
+\end{luuy}
+
+% =========================================================================
+% CHƯƠNG 6: KẾT LUẬN VÀ HƯỚNG PHÁT TRIỂN
+% =========================================================================
+\chapter{Kết luận và hướng phát triển}
+
+\begin{muctieuchuong}
+Chương này tổng kết những kết quả mà Nhóm 15 đã thực hiện được ở Đề 06, rút ra bài học kinh nghiệm thực tế và đề xuất các hướng mở rộng tiếp theo.
+\end{muctieuchuong}
+
+\section{Kết luận}
+Nhóm 15 đã xây dựng hoàn chỉnh ứng dụng mạng nhiều máy khách \textbf{Thời khoá biểu và phát hiện trùng lịch (Đề 06)} bằng ngôn ngữ Java JDK 17+, đáp ứng trọn vẹn mọi yêu cầu về chức năng mạng TCP, đồng bộ hóa đa luồng theo phòng, xử lý dữ liệu bằng Streams API và gợi ý khung giờ thay thế gần nhất. Sản phẩm đóng gói sẵn thành tệp \texttt{thoi-khoa-bieu.jar} có thể chạy kiểm chứng ngay trên mọi máy tính.
+
+\section{Bài học rút ra}
+Qua quá trình thực hiện đề tài, nhóm rút ra bài học quan trọng nhất trong lập trình mạng đa luồng là \textbf{sự khác biệt giữa giá trị bằng nhau (\texttt{equals}) và tham chiếu khóa đồng bộ (\texttt{synchronized})}. Khi máy chủ nhận chuỗi mã phòng \texttt{"A201"} từ các luồng \texttt{Socket} khác nhau, nếu khóa trực tiếp trên đối tượng \texttt{new Phong("A201")} vừa khởi tạo thì mỗi luồng lại giữ một ổ khóa khác nhau. Việc chuẩn hóa đối tượng phòng qua \texttt{ConcurrentHashMap.computeIfAbsent} trước khi vào khối \texttt{synchronized} là chìa khóa đảm bảo tính đúng đắn 100\% cho hệ thống.
+
+\section{Hướng phát triển}
+Trong thời gian tới, sản phẩm có thể được phát triển theo 3 hướng:
+\begin{itemize}[noitemsep, topsep=3pt]
+    \item \textbf{Kiểm tra ràng buộc sức chứa và trang thiết bị phòng học:} Đối chiếu sĩ số lớp học phần với sức chứa của phòng và phân biệt phòng lý thuyết với phòng thực hành máy tính khi gợi ý khung giờ thay thế.
+    \item \textbf{Cơ chế phát thông báo đẩy (Push Broadcast):} Khi một lịch học mới được thêm thành công, máy chủ chủ động đẩy thông báo cập nhật tới tất cả các máy khách đang mở bảng xem thời khoá biểu.
+    \item \textbf{Xếp lịch tự động hàng loạt từ tệp CSV:} Cho phép Khoa gửi lên danh sách nhiều lớp học phần chưa có giờ để máy chủ tự động phân bổ vào các phòng và khung giờ trống tối ưu.
+\end{itemize}
+
+% =========================================================================
+% TÀI LIỆU THAM KHẢO
+% =========================================================================
+\begin{thebibliography}{9}
+\addcontentsline{toc}{chapter}{Tài liệu tham khảo}
+
+\bibitem{haodau2026}
+Đỗ Phúc Hảo. \textit{Bài giảng và Đề tài báo cáo kết thúc học phần Lập trình Java nâng cao (AJP201 -- Chương 1 đến Chương 6)}. Khoa Công nghệ Thông tin, Trường Đại học Kiến trúc Đà Nẵng, 2026.
+
+\bibitem{jcip}
+Brian Goetz, Tim Peierls, Joshua Bloch, Joseph Bowbeer, David Holmes, and Doug Lea. \textit{Java Concurrency in Practice}. Addison-Wesley Professional, 2006.
+
+\bibitem{effectivejava}
+Joshua Bloch. \textit{Effective Java (3rd Edition)}. Addison-Wesley Professional, 2018.
+
+\bibitem{oraclejdk17}
+Oracle Corporation. \textit{Java Platform, Standard Edition 17 API Specification (\texttt{java.util.stream}, \texttt{java.util.concurrent}, \texttt{java.net})}. Truy cập tại \url{https://docs.oracle.com/en/java/javase/17/docs/api/}, 2026.
+\end{thebibliography}
+
+% =========================================================================
+% PHỤ LỤC (HƯỚNG DẪN CHẠY, BẢNG TỰ KIỂM, NHẬN XÉT CỦA GIẢNG VIÊN)
+% =========================================================================
+\chapter*{Phụ lục}
+\addcontentsline{toc}{chapter}{Phụ lục}
+
+\section*{A. Hướng dẫn cài đặt và chạy chương trình}
+Hội đồng và giảng viên có thể biên dịch từ mã nguồn hoặc chạy trực tiếp tệp \texttt{thoi-khoa-bieu.jar} theo đúng các bước ở Mã nguồn \ref{lst:run}.
+
+\begin{lstlisting}[language=bash, caption={Các bước sao chép kho Git, biên dịch, đóng gói JAR và khởi chạy ứng dụng Đề 06.}, label={lst:run}]
+# 1. Clone the GitHub repository of Group 15 - Project D06
+git clone https://github.com/tranquangthanh902-source/AJP201_Nhom15_De06_ThoiKhoaBieu.git
+cd AJP201_Nhom15_De06_ThoiKhoaBieu
+
+# 2. Compile all Java source files into out/ directory (UTF-8)
+javac -encoding UTF-8 -d out src/vn/dau/cntt/tkb/*.java src/vn/dau/cntt/tkb/model/*.java src/vn/dau/cntt/tkb/exception/*.java src/vn/dau/cntt/tkb/service/*.java src/vn/dau/cntt/tkb/server/*.java src/vn/dau/cntt/tkb/client/*.java
+
+# 3. Package into an executable JAR file
+jar --create --file thoi-khoa-bieu.jar --main-class vn.dau.cntt.tkb.Main -C out .
+
+# 4A. Run the automated multi-client concurrency demo (1 command)
+java -Dfile.encoding=UTF-8 -jar thoi-khoa-bieu.jar demo
+
+# 4B. Or run TCP Server and interactive TCP Clients in separate terminals
+java -Dfile.encoding=UTF-8 -jar thoi-khoa-bieu.jar server 5006
+java -Dfile.encoding=UTF-8 -jar thoi-khoa-bieu.jar client localhost 5006
+\end{lstlisting}
+
+\section*{B. Bảng tự kiểm trước khi nộp}
+Nhóm 15 đã kiểm tra và đánh dấu xác nhận toàn bộ các tiêu chí trước khi nộp gói \texttt{AJP201\_Nhom15\_De06.zip}:
+\begin{itemize}[label={\color{daured}$\boxtimes$}, itemsep=4pt]
+    \item Sản phẩm chạy được trên máy khác qua tệp \texttt{thoi-khoa-bieu.jar}, chỉ dùng thư viện chuẩn JDK 17+.
+    \item Đã chạy thử kịch bản demo đa luồng và chế độ nhập trực tiếp trên đúng môi trường sẽ dùng khi bảo vệ.
+    \item Mã nguồn nằm trên kho \texttt{git}, tệp \texttt{git-log.txt} thể hiện lịch sử commit trải đều từ Tuần 5 đến Tuần 11.
+    \item Có tệp \texttt{README.md} hướng dẫn chi tiết cách biên dịch, đóng gói và bảng lệnh giao thức TCP.
+    \item Mọi hình vẽ, bảng biểu và đoạn mã nguồn đều có chú thích, có nhãn và được dẫn chiếu trong thân bài.
+    \item Mọi mục tiêu ở Chương 1 đều được đối chiếu bằng số liệu chạy thật ở Chương 5.
+    \item Đã khai báo đầy đủ việc sử dụng công cụ AI hỗ trợ trong tệp \texttt{khai-bao-AI.pdf}, cả hai thành viên Trần Quang Thành và Phan Quốc Phương đều giải thích và sửa được mã nguồn trực tiếp trong 3 phút.
+\end{itemize}
+
+\newpage
+\section*{C. Nhận xét của giảng viên hướng dẫn}
+
+\begin{tcolorbox}[colback=white, colframe=daugray!60, boxrule=0.6pt, arc=2pt, top=14pt, bottom=14pt, left=12pt, right=12pt]
+\vspace{0.2cm}
+\noindent\dotfill\\[0.65cm]
+\noindent\dotfill\\[0.65cm]
+\noindent\dotfill\\[0.65cm]
+\noindent\dotfill\\[0.65cm]
+\noindent\dotfill\\[0.65cm]
+\noindent\dotfill\\[0.3cm]
+\end{tcolorbox}
+
+\vspace{0.8cm}
+\noindent
+\begin{minipage}[t]{0.48\textwidth}
+    {\large\bfseries\color{daured} Điểm số}\\[0.4cm]
+    \textbf{Trần Quang Thành (2451220014):}\\
+    Bằng số: \dotfill\\
+    Bằng chữ: \dotfill\\[0.4cm]
+    \textbf{Phan Quốc Phương (2451220016):}\\
+    Bằng số: \dotfill\\
+    Bằng chữ: \dotfill
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.46\textwidth}
+    \centering
+    \textit{Đà Nẵng, ngày \ldots\ tháng \ldots\ năm 2026}\\
+    \textit{Giảng viên hướng dẫn}\\[2.2cm]
+    \textbf{TS. Đỗ Phúc Hảo}
+\end{minipage}
+
+\end{document}

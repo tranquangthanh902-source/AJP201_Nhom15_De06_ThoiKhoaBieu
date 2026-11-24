@@ -1,0 +1,162 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T5]{fontenc}
+\usepackage[vietnamese]{babel}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{listings}
+\usepackage{xcolor}
+
+\usetheme{Madrid}
+\definecolor{daured}{RGB}{153, 27, 30}
+\definecolor{dauorange}{RGB}{242, 169, 59}
+\definecolor{daunavy}{RGB}{24, 52, 94}
+\usecolortheme[named=daured]{structure}
+\setbeamertemplate{navigation symbols}{}
+
+\lstdefinestyle{javaslide}{
+    language=Java,
+    basicstyle=\ttfamily\scriptsize,
+    keywordstyle=\bfseries\color{daured},
+    commentstyle=\itshape\color{gray},
+    stringstyle=\color{teal!80!black},
+    frame=leftline,
+    framerule=2pt,
+    rulecolor=\color{dauorange},
+    backgroundcolor=\color{gray!8},
+    breaklines=true,
+    morekeywords={record,var,yield}
+}
+\lstset{style=javaslide}
+
+\title[Nhóm 15 -- Đề 06: Thời khoá biểu TCP]{ĐỀ 06 (NHÓM A): THỜI KHOÁ BIỂU VÀ PHÁT HIỆN TRÙNG LỊCH}
+\subtitle{Học phần: Lập trình Java nâng cao (AJP201) $\cdot$ Nhóm 15}
+\author[Thành (0014) \& Phương (0016)]{\textbf{Trần Quang Thành (2451220014)} \and \textbf{Phan Quốc Phương (2451220016)} \\ \vspace{0.15cm} {\footnotesize Giảng viên hướng dẫn: \textbf{TS. Đỗ Phúc Hảo}}}
+\institute[Khoa CNTT -- DAU]{Khoa Công nghệ Thông tin -- Trường Đại học Kiến trúc Đà Nẵng}
+\date{Đà Nẵng $\cdot$ 2025--2026}
+
+\begin{document}
+
+% Slide 1: Trang bìa có Logo trường
+\begin{frame}
+    \begin{center}
+        \IfFileExists{figs/logo-dau.png}{%
+            \includegraphics[width=1.4cm]{figs/logo-dau.png}\\[-0.2cm]%
+        }{%
+            \IfFileExists{logo-dau.png}{%
+                \includegraphics[width=1.4cm]{logo-dau.png}\\[-0.2cm]%
+            }{}%
+        }
+    \end{center}
+    \titlepage
+\end{frame}
+
+% Slide 2: Bài toán & Mục tiêu Đề 06
+\begin{frame}{1. Bài toán \& Phạm vi thực hiện của Nhóm 15 (Đề 06)}
+    \begin{block}{Bài toán thực tế}
+        Nhiều Khoa chuyên môn (CNTT, Kiến trúc, Xây dựng...) kết nối TCP đồng thời tới Máy chủ để gửi lịch học phần vào hệ thống phòng học dùng chung.
+    \end{block}
+    \vspace{0.15cm}
+    \begin{columns}[T]
+        \begin{column}{0.48\textwidth}
+            \textbf{\color{daured}Ứng dụng mạng \& Đồng thời (Ch.4, 5):}
+            \begin{itemize}
+                \item Máy chủ TCP đa luồng (\texttt{ServerSocket(5006)} + bể luồng \texttt{ExecutorService} 20 luồng).
+                \item Lệnh: \texttt{THEM}, \texttt{XEM}, \texttt{PHONGTRONG}, \texttt{THONGKE}.
+                \item \textbf{\texttt{synchronized} theo phòng} khi 2 khoa thêm cùng lúc.
+                \item Luồng nền \texttt{ScheduledExecutorService} xuất CSV \& TXT mỗi 15 giây.
+            \end{itemize}
+        \end{column}
+        \begin{column}{0.48\textwidth}
+            \textbf{\color{daured}Dữ liệu, Streams \& Mở rộng (Ch.2, 3, 6):}
+            \begin{itemize}
+                \item \texttt{record KhungGio} có phương thức \texttt{giaoNhau()}.
+                \item \texttt{Map<Phong, List<Lich>>} (hợp đồng \texttt{equals/hashCode}).
+                \item \texttt{Comparator} nhiều tiêu chí \& \texttt{Stream.anyMatch}.
+                \item \textbf{[Mở rộng]} Tự động gợi ý khung giờ thay thế gần nhất khi bị trùng.
+            \end{itemize}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% Slide 3: Kiến trúc gói và Giao thức TCP
+\begin{frame}{2. Kiến trúc hệ thống \& Bảng lệnh Giao thức TCP}
+    \textbf{Tổ chức gói chuẩn Chương 6:} \texttt{vn.dau.cntt.tkb.\{model, exception, service, server, client\}}
+    \vspace{0.2cm}
+    \begin{table}
+    \footnotesize
+    \begin{tabular}{@{}p{2.3cm} p{5.8cm} p{4.8cm}@{}}
+        \toprule
+        \textbf{Lệnh} & \textbf{\color{daured}Cú pháp gửi từ Máy khách} & \textbf{Xử lý \& Phản hồi từ Máy chủ} \\
+        \midrule
+        \texttt{THEM} & \texttt{THEM|Khoa|Lop|Mon|Phong|GV|Thu|BD|KT} & Kiểm tra trùng phòng/GV/lớp $\rightarrow$ \texttt{OK} hoặc \texttt{CONFLICT} + Khung giờ gợi ý \\
+        \texttt{XEM} & \texttt{XEM|PHONG|<Mã>} hoặc \texttt{XEM|LOP|<Mã>} & Sắp xếp bằng \texttt{Comparator} đa tiêu chí \\
+        \texttt{PHONGTRONG} & \texttt{PHONGTRONG|Thu|TietBD|TietKT} & Lọc bằng \texttt{Stream.noneMatch} \\
+        \texttt{THONGKE} & \texttt{THONGKE} & Thống kê công suất bằng \texttt{groupingBy} \\
+        \bottomrule
+    \end{tabular}
+    \end{table}
+\end{frame}
+
+% Slide 4: Kỹ thuật cốt lõi 1 - Record KhungGio & Map<Phong, List<Lich>>
+\begin{frame}[fragile]{3. Kỹ thuật bắt buộc: \texttt{record KhungGio} \& \texttt{Map<Phong, List<Lich>>}}
+\begin{lstlisting}
+public record KhungGio(ThuTrongTuan thu, int tietBatDau, int tietKetThuc)
+        implements Comparable<KhungGio> {
+    // Check whether two time slots overlap on the same day of week
+    public boolean giaoNhau(KhungGio other) {
+        if (other == null || this.thu != other.thu) return false;
+        return this.tietBatDau <= other.tietKetThuc
+            && other.tietBatDau <= this.tietKetThuc;
+    }
+}
+\end{lstlisting}
+    \begin{itemize}
+        \item Lớp \texttt{Phong} ghi đè đúng hợp đồng \textbf{\texttt{equals()} và \texttt{hashCode()}} theo \texttt{maPhong} để định vị đúng ngăn chứa (bucket) trong \texttt{Map<Phong, List<Lich>>} với độ phức tạp $O(1)$.
+        \item Bộ so sánh \texttt{Comparator.comparing(Lich::khungGio).thenComparing(Lich::maLopHocPhan)} sắp xếp đa tiêu chí.
+    \end{itemize}
+\end{frame}
+
+% Slide 5: Kỹ thuật cốt lõi 2 - Synchronized theo phòng & Stream.anyMatch
+\begin{frame}[fragile]{4. Xử lý đồng thời: \texttt{synchronized} theo phòng \& \texttt{anyMatch}}
+\begin{lstlisting}
+Phong phongChuan = layHoacDangKyPhong(maPhong); // Canonical room instance
+
+synchronized (phongChuan) { // Lock only on the target room!
+    List<Lich> danhSachCuaPhong = lichTheoPhong.get(phongChuan);
+
+    boolean biTrungPhong = danhSachCuaPhong.stream()
+            .anyMatch(lichCu -> lichCu.khungGio().giaoNhau(khungGio));
+
+    if (biTrungPhong) {
+        KhungGio goiY = goiYKhungGioThayTheGanNhat(
+                phongChuan, giangVien, maLopHocPhan, khungGio).orElse(null);
+        throw new TrungLichException("TRUNG_PHONG", thongDiep, lichGayTrung, goiY);
+    }
+    // Check lecturer conflict across rooms and save schedule...
+}
+\end{lstlisting}
+    \begin{itemize}
+        \item \textbf{Ưu điểm:} Hai Khoa thêm lịch vào 2 phòng khác nhau (\texttt{A201} và \texttt{B101}) vẫn chạy \textbf{song song 100\%}; hai Khoa cùng thêm vào 1 phòng được tuần tự hóa để phát hiện trùng chính xác.
+    \end{itemize}
+\end{frame}
+
+% Slide 6: Kết quả thực nghiệm & Phân công Nhóm 15
+\begin{frame}{5. Kết quả thực nghiệm đa luồng \& Phân công Nhóm 15}
+    \begin{itemize}
+        \item \textbf{Thí nghiệm 1 (\texttt{CountDownLatch} bắn đồng thời 3 Khoa vào phòng A201):}
+        \begin{itemize}
+            \item Khoa CNTT (Tiết 1--3): \textcolor{teal}{\textbf{OK|THEM\_THANH\_CONG}}
+            \item Khoa Kiến Trúc (Tiết 2--4) \& Xây Dựng (Tiết 3--5): \textcolor{daured}{\textbf{CONFLICT|TRUNG\_PHONG}} $\rightarrow$ Gợi ý: \texttt{THU\_3(Tiết 6-8)}
+        \end{itemize}
+        \item \textbf{Thí nghiệm 2 (Trùng giảng viên ở 2 phòng A201 \& B203):} Chặn \textcolor{daured}{\textbf{CONFLICT|TRUNG\_GIANG\_VIEN}} + Gợi ý \texttt{THU\_2(Tiết 6-8)}.
+        \item \textbf{Phân công Nhóm 15 (Đóng góp 100\% -- 100\%):}
+        \begin{itemize}
+            \item \textbf{Trần Quang Thành (2451220014):} Model (\texttt{record}, \texttt{enum}, \texttt{Phong}), \texttt{TrungLichException}, \texttt{QuanLyThoiKhoaBieu} (\texttt{synchronized} theo phòng, \texttt{anyMatch}, gợi ý khung giờ).
+            \item \textbf{Phan Quốc Phương (2451220016):} \texttt{ThoiKhoaBieuServer}, \texttt{ClientHandler}, \texttt{ThoiKhoaBieuClient}, kiểm thử \texttt{CountDownLatch}, đóng gói JAR.
+        \end{itemize}
+    \end{itemize}
+\end{frame}
+
+\end{document}

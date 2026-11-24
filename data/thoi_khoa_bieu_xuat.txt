@@ -1,0 +1,74 @@
+========================================================================================
+           BẢNG THỜI KHOÁ BIỂU TOÀN TRƯỜNG (XUẤT ĐỊNH KỲ LÚC 2026-11-24 16:19:25)
+========================================================================================
+
+I. THỜI KHOÁ BIỂU THEO PHÒNG HỌC:
+----------------------------------------------------------------------------------------
+Phòng: A101 (TÒA A, 80 chỗ) - Số buổi học: 1
+  [THU_5(Tiết 6-9)] Phòng A101  | Thứ Năm            | Lớp: CIV205_01  | Môn: Kết cấu bê tông cốt thép | GV: ThS. Lê Hoàng Nam  | Khoa: XAYDUNG
+----------------------------------------------------------------------------------------
+Phòng: A102 (TÒA A, 60 chỗ) - Số buổi học: 0
+  (Chưa có lịch đăng ký)
+----------------------------------------------------------------------------------------
+Phòng: A201 (TÒA A, 60 chỗ) - Số buổi học: 3
+  [THU_2(Tiết 1-3)] Phòng A201  | Thứ Hai            | Lớp: AJP201_01  | Môn: Lập trình Java nâng cao | GV: TS. Đỗ Phúc Hảo    | Khoa: CNTT
+  [THU_2(Tiết 4-5)] Phòng A201  | Thứ Hai            | Lớp: NET102_02  | Môn: Mạng máy tính          | GV: ThS. Nguyễn Văn An | Khoa: CNTT
+  [THU_3(Tiết 1-3)] Phòng A201  | Thứ Ba             | Lớp: AJP201_03  | Môn: Lập trình Java nâng cao | GV: TS. Đỗ Phúc Hảo    | Khoa: CNTT
+----------------------------------------------------------------------------------------
+Phòng: A202 (TÒA A, 50 chỗ) - Số buổi học: 0
+  (Chưa có lịch đăng ký)
+----------------------------------------------------------------------------------------
+Phòng: B101 (TÒA B, 100 chỗ) - Số buổi học: 1
+  [THU_3(Tiết 1-4)] Phòng B101  | Thứ Ba             | Lớp: ARC301_01  | Môn: Thiết kế kiến trúc 3   | GV: TS. Trần Minh Tuấn | Khoa: KIENTRUC
+----------------------------------------------------------------------------------------
+Phòng: B203 (TÒA B, 60 chỗ) - Số buổi học: 1
+  [THU_2(Tiết 6-8)] Phòng B203  | Thứ Hai            | Lớp: AJP201_04  | Môn: Chuyên đề Java         | GV: TS. Đỗ Phúc Hảo    | Khoa: CNTT
+----------------------------------------------------------------------------------------
+Phòng: C301 (TÒA C - PHÒNG MÁY, 45 chỗ) - Số buổi học: 1
+  [THU_4(Tiết 1-3)] Phòng C301  | Thứ Tư             | Lớp: AJP201_01  | Môn: Thực hành Java nâng cao | GV: TS. Đỗ Phúc Hảo    | Khoa: CNTT
+----------------------------------------------------------------------------------------
+Phòng: C302 (TÒA C - PHÒNG MÁY, 45 chỗ) - Số buổi học: 0
+  (Chưa có lịch đăng ký)
+
+II. THỜI KHOÁ BIỂU THEO LỚP HỌC PHẦN:
+----------------------------------------------------------------------------------------
+Lớp học phần: AJP201_01
+  [THU_2(Tiết 1-3)] Phòng A201  | Thứ Hai            | Lớp: AJP201_01  | Môn: Lập trình Java nâng cao | GV: TS. Đỗ Phúc Hảo    | Khoa: CNTT
+  [THU_4(Tiết 1-3)] Phòng C301  | Thứ Tư             | Lớp: AJP201_01  | Môn: Thực hành Java nâng cao | GV: TS. Đỗ Phúc Hảo    | Khoa: CNTT
+----------------------------------------------------------------------------------------
+Lớp học phần: AJP201_03
+  [THU_3(Tiết 1-3)] Phòng A201  | Thứ Ba             | Lớp: AJP201_03  | Môn: Lập trình Java nâng cao | GV: TS. Đỗ Phúc Hảo    | Khoa: CNTT
+----------------------------------------------------------------------------------------
+Lớp học phần: AJP201_04
+  [THU_2(Tiết 6-8)] Phòng B203  | Thứ Hai            | Lớp: AJP201_04  | Môn: Chuyên đề Java         | GV: TS. Đỗ Phúc Hảo    | Khoa: CNTT
+----------------------------------------------------------------------------------------
+Lớp học phần: ARC301_01
+  [THU_3(Tiết 1-4)] Phòng B101  | Thứ Ba             | Lớp: ARC301_01  | Môn: Thiết kế kiến trúc 3   | GV: TS. Trần Minh Tuấn | Khoa: KIENTRUC
+----------------------------------------------------------------------------------------
+Lớp học phần: CIV205_01
+  [THU_5(Tiết 6-9)] Phòng A101  | Thứ Năm            | Lớp: CIV205_01  | Môn: Kết cấu bê tông cốt thép | GV: ThS. Lê Hoàng Nam  | Khoa: XAYDUNG
+----------------------------------------------------------------------------------------
+Lớp học phần: NET102_02
+  [THU_2(Tiết 4-5)] Phòng A201  | Thứ Hai            | Lớp: NET102_02  | Môn: Mạng máy tính          | GV: ThS. Nguyễn Văn An | Khoa: CNTT
+
+III. THỐNG KÊ HỆ THỐNG:
+=== THỐNG KÊ THỜI KHOÁ BIỂU (STREAMS & COLLECTORS) ===
+Tổng số phòng quản lý: 8 | Tổng số buổi học: 7 | Thêm thành công: 7 | Phát hiện trùng: 0
+-- Công suất sử dụng phòng (tổng số tiết/tuần) --
+  + Phòng A101  (TÒA A             ):  4 tiết/tuần (hiệu suất 4.8%)
+  + Phòng A102  (TÒA A             ):  0 tiết/tuần (hiệu suất 0.0%)
+  + Phòng A201  (TÒA A             ):  8 tiết/tuần (hiệu suất 9.5%)
+  + Phòng A202  (TÒA A             ):  0 tiết/tuần (hiệu suất 0.0%)
+  + Phòng B101  (TÒA B             ):  4 tiết/tuần (hiệu suất 4.8%)
+  + Phòng B203  (TÒA B             ):  3 tiết/tuần (hiệu suất 3.6%)
+  + Phòng C301  (TÒA C - PHÒNG MÁY ):  3 tiết/tuần (hiệu suất 3.6%)
+  + Phòng C302  (TÒA C - PHÒNG MÁY ):  0 tiết/tuần (hiệu suất 0.0%)
+-- Số buổi học theo Khoa --
+  + Khoa CNTT      : 5 buổi học
+  + Khoa KIENTRUC  : 1 buổi học
+  + Khoa XAYDUNG   : 1 buổi học
+-- Khối lượng giảng dạy theo Giảng viên --
+  + GV TS. Đỗ Phúc Hảo     : 12 tiết/tuần
+  + GV TS. Trần Minh Tuấn  :  4 tiết/tuần
+  + GV ThS. Lê Hoàng Nam   :  4 tiết/tuần
+  + GV ThS. Nguyễn Văn An  :  2 tiết/tuần

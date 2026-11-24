@@ -1,0 +1,94 @@
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T5]{fontenc}
+\usepackage[vietnamese]{babel}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{calc}
+
+\definecolor{daured}{RGB}{153, 27, 30}
+\definecolor{dauorange}{RGB}{242, 169, 59}
+\definecolor{daunavy}{RGB}{24, 52, 94}
+
+\begin{document}
+
+\begin{center}
+    {\normalsize\color{daunavy} BỘ GIÁO DỤC VÀ ĐÀO TẠO}\\
+    {\large\bfseries\color{daured} TRƯỜNG ĐẠI HỌC KIẾN TRÚC ĐÀ NẴNG}\\
+    {\normalsize\bfseries\color{daunavy} KHOA CÔNG NGHỆ THÔNG TIN}\\[0.25cm]
+    {\color{dauorange}\rule{4.5cm}{1.1pt}}\\[0.35cm]
+
+    \IfFileExists{figs/logo-dau.png}{%
+        \includegraphics[width=1.8cm]{figs/logo-dau.png}\\[0.35cm]%
+    }{%
+        \IfFileExists{logo-dau.png}{%
+            \includegraphics[width=1.8cm]{logo-dau.png}\\[0.35cm]%
+        }{}%
+    }
+
+    {\LARGE\bfseries\color{daured} PHIẾU KHAI BÁO SỬ DỤNG CÔNG CỤ AI}\\[0.2cm]
+    {\normalsize\bfseries Học phần: Lập trình Java nâng cao (AJP201) $\cdot$ Năm học 2025--2026}\\[0.4cm]
+\end{center}
+
+\noindent\textbf{\color{daured}1. Thông tin nhóm thực hiện:}
+\begin{itemize}[noitemsep, topsep=3pt]
+    \item \textbf{Nhóm:} \textbf{Nhóm 15} \hspace{1.2cm} \textbf{Mã đề tài:} \textbf{Đ06 (Nhóm A)} -- Thời khoá biểu và phát hiện trùng lịch.
+    \item \textbf{Sinh viên 1:} \textbf{Trần Quang Thành} -- MSSV: \textbf{2451220014}
+    \item \textbf{Sinh viên 2:} \textbf{Phan Quốc Phương} -- MSSV: \textbf{2451220016}
+    \item \textbf{Giảng viên hướng dẫn:} \textbf{TS. Đỗ Phúc Hảo}
+\end{itemize}
+
+\vspace{0.25cm}
+\noindent\textbf{\color{daured}2. Bảng khai báo chi tiết công cụ AI và các pha sử dụng (Theo Mục 1.2 Đề cương):}
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{@{}p{2.7cm} p{2.9cm} p{4.6cm} p{4.8cm}@{}}
+\toprule
+\textbf{Pha thực hiện} & \textbf{\color{daured}Công cụ AI} & \textbf{Nội dung tham khảo từ AI} & \textbf{Phần Nhóm 15 tự viết và làm chủ} \\
+\midrule
+\textbf{Pha 1: Thiết kế kiến trúc \& giao thức (Tuần 5)} &
+Google Gemini / Antigravity &
+Gợi ý chia gói \texttt{vn.dau.cntt.tkb} và cấu trúc lệnh văn bản TCP ngăn cách bởi dấu \texttt{|}. &
+Thiết kế chi tiết \texttt{record KhungGio}, \texttt{record Lich}, lớp khóa \texttt{Phong} và dấu kết thúc \texttt{<<END>>}. \\
+\addlinespace
+\textbf{Pha 2: Cài đặt Dữ liệu, Streams \& Đồng thời (Tuần 6--8)} &
+Google Gemini / Antigravity &
+Tham khảo cú pháp \texttt{ScheduledExecutorService} và chốt chặn \texttt{CountDownLatch}. &
+Trần Quang Thành cài đặt và làm chủ \texttt{giaoNhau()}, \texttt{equals/hashCode}, \texttt{synchronized(phongChuan)} và \texttt{Stream.anyMatch}. \\
+\addlinespace
+\textbf{Pha 3: Máy chủ/Máy khách TCP \& Mở rộng (Tuần 9--10)} &
+Google Gemini / Antigravity &
+Gợi ý hướng quét tìm khung giờ trống thay thế gần nhất khi phát hiện trùng. &
+Phan Quốc Phương cài đặt \texttt{ThoiKhoaBieuServer}, \texttt{ClientHandler}, \texttt{ThoiKhoaBieuClient} và kiểm thử 7 kịch bản TCP cổng 5006. \\
+\addlinespace
+\textbf{Pha 4: Soạn báo cáo LaTeX (Tuần 11)} &
+Google Gemini / Antigravity &
+Hỗ trợ định dạng mẫu khung LaTeX (\texttt{tcolorbox}, \texttt{TikZ}, \texttt{listings}) theo mẫu của Khoa. &
+Cả hai thành viên rà soát số liệu thực nghiệm, đóng gói \texttt{thoi-khoa-bieu.jar} và kiểm tra biên dịch. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent\textbf{\color{daured}3. Cam kết liêm chính học thuật của Nhóm 15:}
+\begin{enumerate}[noitemsep, topsep=3pt]
+    \item Nhóm 15 đã đọc kỹ quy định ở Chương 1 đề cương AJP201 và khai báo trung thực toàn bộ các pha có sử dụng công cụ AI hỗ trợ.
+    \item Cả hai thành viên \textbf{Trần Quang Thành (2451220014)} và \textbf{Phan Quốc Phương (2451220016)} đều nắm vững toàn bộ mã nguồn và sẵn sàng trả lời câu hỏi bốc thăm cũng như sửa chi tiết mã trực tiếp tại chỗ trong 3 phút tại buổi bảo vệ.
+\end{enumerate}
+
+\vspace{0.9cm}
+\begin{center}
+\begin{tabular}{p{7cm} p{7cm}}
+\centering \textbf{Sinh viên thực hiện 1}\\[1.6cm] \centering \textbf{Trần Quang Thành}\\\footnotesize (MSSV: 2451220014) &
+\centering \textbf{Sinh viên thực hiện 2}\\[1.6cm] \centering \textbf{Phan Quốc Phương}\\\footnotesize (MSSV: 2451220016) \\
+\end{tabular}
+\end{center}
+
+\end{document}
