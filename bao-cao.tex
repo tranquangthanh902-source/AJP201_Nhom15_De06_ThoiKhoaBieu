@@ -49,19 +49,19 @@
 
 \hypersetup{
     colorlinks=true,
-    linkcolor=daured,
-    citecolor=daured,
-    urlcolor=daunavy,
+    linkcolor=black,
+    citecolor=black,
+    urlcolor=black,
     pdftitle={Bao cao AJP201 - Nhom 15 - De 06 - Thoi khoa bieu va phat hien trung lich},
     pdfauthor={Tran Quang Thanh (2451220014) - Phan Quoc Phuong (2451220016)}
 }
 
-% ================= ĐỊNH DẠNG TIÊU ĐỀ CHƯƠNG & MỤC CHUẨN MẪU =================
+% ================= ĐỊNH DẠNG TIÊU ĐỀ CHƯƠNG & MỤC (TOÀN BỘ CHỮ MÀU ĐEN) =================
 \titleformat{\chapter}[display]
   {\normalfont\bfseries}
-  {\hfill{\fontsize{48}{52}\selectfont\color{dauorange}\thechapter}}
+  {\hfill{\fontsize{48}{52}\selectfont\color{black}\thechapter}}
   {-0.4cm}
-  {\huge\color{daured}}
+  {\huge\color{black}}
   [\vspace{0.25cm}{\color{dauorange}\titlerule[1.5pt]}]
 \titlespacing*{\chapter}{0pt}{-15pt}{18pt}
 
@@ -70,16 +70,16 @@
   {\normalfont\bfseries}
   {}
   {-1.2cm}
-  {\huge\color{daured}}
+  {\huge\color{black}}
   [\vspace{0.25cm}{\color{dauorange}\titlerule[1.5pt]}]
 \titlespacing*{name=\chapter,numberless}{0pt}{-10pt}{18pt}
 
 \titleformat{\section}
-  {\Large\bfseries\color{daured}}{\thesection}{0.6em}{}
+  {\Large\bfseries\color{black}}{\thesection}{0.6em}{}
 \titleformat{\subsection}
-  {\large\bfseries\color{daunavy}}{\thesubsection}{0.6em}{}
+  {\large\bfseries\color{black}}{\thesubsection}{0.6em}{}
 
-% Đổi tên Caption sang chuẩn Mẫu báo cáo
+% Đổi tên Caption sang chuẩn Mẫu báo cáo (chữ màu đen)
 \renewcommand{\contentsname}{Mục lục}
 \renewcommand{\listfigurename}{Danh sách hình vẽ}
 \renewcommand{\listtablename}{Danh sách bảng}
@@ -87,39 +87,40 @@
 \renewcommand{\tablename}{Bảng}
 \renewcommand{\lstlistingname}{Mã nguồn}
 
-\captionsetup[figure]{labelfont={bf,color=daured}, textfont={normalfont}, labelsep=period}
-\captionsetup[table]{labelfont={bf,color=daured}, textfont={normalfont}, labelsep=period, position=above}
-\captionsetup[lstlisting]{labelfont={bf,color=daured}, textfont={normalfont}, labelsep=period}
+\captionsetup[figure]{labelfont={bf,color=black}, textfont={normalfont,color=black}, labelsep=period}
+\captionsetup[table]{labelfont={bf,color=black}, textfont={normalfont,color=black}, labelsep=period, position=above}
+\captionsetup[lstlisting]{labelfont={bf,color=black}, textfont={normalfont,color=black}, labelsep=period}
 
-% ================= HEADER & FOOTER CHUẨN MẪU =================
+% ================= HEADER & FOOTER (CHỮ MÀU ĐEN) =================
 \pagestyle{fancy}
 \fancyhf{}
 \renewcommand{\chaptermark}[1]{\markboth{Chương \thechapter.\ #1}{}}
-\fancyhead[L]{\small\color{daugray}\nouppercase{\leftmark}}
-\fancyhead[R]{\small\color{daugray}BÁO CÁO KẾT THÚC HỌC PHẦN AJP201}
-\fancyfoot[L]{\small\color{daugray}Trần Quang Thành (2451220014) $\cdot$ Phan Quốc Phương (2451220016)}
-\fancyfoot[R]{\small\color{daugray}\textbf{\thepage}}
+\fancyhead[L]{\small\color{black}\nouppercase{\leftmark}}
+\fancyhead[R]{\small\color{black}BÁO CÁO KẾT THÚC HỌC PHẦN AJP201}
+\fancyfoot[L]{\small\color{black}Trần Quang Thành (2451220014) $\cdot$ Phan Quốc Phương (2451220016)}
+\fancyfoot[R]{\small\color{black}\textbf{\thepage}}
 \renewcommand{\headrulewidth}{0.5pt}
 \renewcommand{\headrule}{\hbox to\headwidth{\color{dauorange}\leaders\hrule height \headrulewidth\hfill}}
 \renewcommand{\footrulewidth}{0pt}
 
 \fancypagestyle{plain}{
     \fancyhf{}
-    \fancyfoot[C]{\small\color{daugray}\thepage}
+    \fancyfoot[C]{\small\color{black}\thepage}
     \renewcommand{\headrulewidth}{0pt}
 }
 
-% ================= BỐN LOẠI HỘP NHẤN MẠNH CHUẨN MẪU =================
+% ================= BỐN LOẠI HỘP NHẤN MẠNH (CHỮ MÀU ĐEN) =================
 % 1. Hộp MỤC TIÊU CHƯƠNG
 \newtcolorbox{muctieuchuong}{
     enhanced,
     colback=objbg,
     colframe=objbg,
+    coltext=black,
     borderline west={3.5pt}{0pt}{daunavy},
     arc=2pt,
     boxrule=0pt,
     left=10pt, right=10pt, top=10pt, bottom=8pt,
-    title={\textbf{\color{daunavy}\footnotesize MỤC TIÊU CHƯƠNG}},
+    title={\textbf{\color{black}\footnotesize MỤC TIÊU CHƯƠNG}},
     attach boxed title to top left={xshift=10pt, yshift=-3pt},
     boxed title style={colback=objbg, colframe=objbg, boxrule=0pt, left=4pt, right=4pt, top=2pt, bottom=2pt}
 }
@@ -129,10 +130,11 @@
     enhanced,
     colback=defbg,
     colframe=defborder!40,
+    coltext=black,
     arc=2pt,
     boxrule=0.6pt,
     left=10pt, right=10pt, top=10pt, bottom=8pt,
-    title={\textbf{\color{memside}\footnotesize ĐỊNH NGHĨA $\cdot$ #1}},
+    title={\textbf{\color{black}\footnotesize ĐỊNH NGHĨA $\cdot$ #1}},
     attach boxed title to top left={xshift=10pt, yshift=-3pt},
     boxed title style={colback=defbg, colframe=defbg, boxrule=0pt, left=4pt, right=4pt, top=2pt, bottom=2pt}
 }
@@ -142,11 +144,12 @@
     enhanced,
     colback=membg,
     colframe=memside!30,
+    coltext=black,
     borderline west={3.5pt}{0pt}{memside},
     arc=2pt,
     boxrule=0.4pt,
     left=10pt, right=10pt, top=10pt, bottom=8pt,
-    title={\textbf{\color{memside}\footnotesize GHI NHỚ}},
+    title={\textbf{\color{black}\footnotesize GHI NHỚ}},
     attach boxed title to top left={xshift=10pt, yshift=-3pt},
     boxed title style={colback=membg, colframe=membg, boxrule=0pt, left=4pt, right=4pt, top=2pt, bottom=2pt}
 }
@@ -156,11 +159,12 @@
     enhanced,
     colback=warnbg,
     colframe=warnside!30,
+    coltext=black,
     borderline west={3.5pt}{0pt}{warnside},
     arc=2pt,
     boxrule=0.4pt,
     left=10pt, right=10pt, top=10pt, bottom=8pt,
-    title={\textbf{\color{warnside}\footnotesize LƯU Ý}},
+    title={\textbf{\color{black}\footnotesize LƯU Ý}},
     attach boxed title to top left={xshift=10pt, yshift=-3pt},
     boxed title style={colback=warnbg, colframe=warnbg, boxrule=0pt, left=4pt, right=4pt, top=2pt, bottom=2pt}
 }
@@ -172,28 +176,29 @@
     enhanced,
     colback=white,
     colframe=daunavy,
+    coltext=black,
     arc=2pt,
     boxrule=0.7pt,
     left=10pt, right=10pt, top=12pt, bottom=8pt,
     code={\refstepcounter{viducounter}},
-    title={\textbf{\color{white}\footnotesize Ví dụ \theviducounter: #1}},
+    title={\textbf{\color{black}\footnotesize Ví dụ \theviducounter: #1}},
     attach boxed title to top left={xshift=10pt, yshift=-4pt},
-    boxed title style={colback=daunavy, colframe=daunavy, arc=2pt, left=6pt, right=6pt, top=2pt, bottom=2pt}
+    boxed title style={colback=objbg, colframe=daunavy, arc=2pt, left=6pt, right=6pt, top=2pt, bottom=2pt}
 }
 
-% ================= CẤU HÌNH LISTINGS (COMMENT TIẾNG ANH THEO QUY ƯỚC KHOA) =================
+% ================= CẤU HÌNH LISTINGS (CHỮ MÀU ĐEN) =================
 \lstdefinestyle{daucode}{
     language=Java,
     backgroundcolor=\color{codebg},
     frame=leftline,
     framerule=2pt,
     rulecolor=\color{dauorange},
-    basicstyle=\ttfamily\footnotesize,
-    keywordstyle=\bfseries\color{daured},
-    stringstyle=\color{memside},
-    commentstyle=\itshape\color{daugray},
+    basicstyle=\ttfamily\footnotesize\color{black},
+    keywordstyle=\bfseries\color{black},
+    stringstyle=\color{black},
+    commentstyle=\itshape\color{black},
     numbers=left,
-    numberstyle=\tiny\color{daugray},
+    numberstyle=\tiny\color{black},
     numbersep=8pt,
     xleftmargin=14pt,
     framexleftmargin=8pt,
@@ -368,17 +373,17 @@ Theo quy định tại Mục 1.4 của đề cương học phần AJP201, Bảng
 \footnotesize
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.5cm} >{\raggedright\arraybackslash}p{5.5cm} >{\raggedright\arraybackslash}p{4.3cm} >{\raggedright\arraybackslash}p{2.3cm}@{}}
 \toprule
-\textbf{Nhóm yêu cầu} & \textbf{\color{daured}Chức năng theo Đề 06} & \textbf{\color{daured}Kỹ thuật cài đặt} & \textbf{\color{daured}Trạng thái} \\
+\textbf{Nhóm yêu cầu} & \textbf{\color{black}Chức năng theo Đề 06} & \textbf{\color{black}Kỹ thuật cài đặt} & \textbf{\color{black}Trạng thái} \\
 \midrule
-\textbf{Ứng dụng mạng} & Máy chủ TCP nhận kết nối nhiều khoa; lệnh \texttt{THEM}, \texttt{XEM}, \texttt{PHONGTRONG} & \texttt{ServerSocket(5006)}, bể luồng \texttt{ExecutorService} & \textbf{\color{memside}Đã làm (100\%)} \\
+\textbf{Ứng dụng mạng} & Máy chủ TCP nhận kết nối nhiều khoa; lệnh \texttt{THEM}, \texttt{XEM}, \texttt{PHONGTRONG} & \texttt{ServerSocket(5006)}, bể luồng \texttt{ExecutorService} & \textbf{\color{black}Đã làm (100\%)} \\
 \addlinespace
-\textbf{Đồng thời} & Hai khoa thêm cùng lúc vào một phòng phát hiện trùng đúng; luồng nền xuất TKB định kỳ & Khóa \texttt{synchronized} theo phòng, \texttt{ScheduledExecutor} & \textbf{\color{memside}Đã làm (100\%)} \\
+\textbf{Đồng thời} & Hai khoa thêm cùng lúc vào một phòng phát hiện trùng đúng; luồng nền xuất TKB định kỳ & Khóa \texttt{synchronized} theo phòng, \texttt{ScheduledExecutor} & \textbf{\color{black}Đã làm (100\%)} \\
 \addlinespace
-\textbf{Dữ liệu \& Streams} & Phát hiện trùng phòng/trùng GV; in TKB theo lớp và theo phòng; tìm phòng trống & \texttt{Map<Phong, List>}, \texttt{Stream.anyMatch}, \texttt{Comparator} & \textbf{\color{memside}Đã làm (100\%)} \\
+\textbf{Dữ liệu \& Streams} & Phát hiện trùng phòng/trùng GV; in TKB theo lớp và theo phòng; tìm phòng trống & \texttt{Map<Phong, List>}, \texttt{Stream.anyMatch}, \texttt{Comparator} & \textbf{\color{black}Đã làm (100\%)} \\
 \addlinespace
-\textbf{Ràng buộc chung} & \texttt{record}, \texttt{enum}, ngoại lệ tự định nghĩa, \texttt{Optional}, \texttt{try-with-resources}, đóng gói \texttt{jar} & \texttt{KhungGio}, \texttt{ThuTrongTuan}, \texttt{TrungLichException} & \textbf{\color{memside}Đã làm (100\%)} \\
+\textbf{Ràng buộc chung} & \texttt{record}, \texttt{enum}, ngoại lệ tự định nghĩa, \texttt{Optional}, \texttt{try-with-resources}, đóng gói \texttt{jar} & \texttt{KhungGio}, \texttt{ThuTrongTuan}, \texttt{TrungLichException} & \textbf{\color{black}Đã làm (100\%)} \\
 \addlinespace
-\textbf{Mục Mở rộng} & Gợi ý khung giờ thay thế gần nhất khi bị trùng lịch & Thuật toán tìm khung giờ trống trả về \texttt{Optional} & \textbf{\color{memside}Đã làm (100\%)} \\
+\textbf{Mục Mở rộng} & Gợi ý khung giờ thay thế gần nhất khi bị trùng lịch & Thuật toán tìm khung giờ trống trả về \texttt{Optional} & \textbf{\color{black}Đã làm (100\%)} \\
 \addlinespace
 \textbf{Ngoài phạm vi} & Giao diện đồ họa Swing & Đề quy định giao diện không tính điểm (dùng CLI) & \textit{Không làm} \\
 \bottomrule
@@ -439,14 +444,14 @@ Tuân thủ ràng buộc kỹ thuật tại Mục 1.2 của đề cương, hệ 
 \small
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.2cm} >{\raggedright\arraybackslash}p{2.6cm} >{\raggedright\arraybackslash}p{7.6cm}@{}}
 \toprule
-\textbf{Thành phần / Gói} & \textbf{\color{daured}Phiên bản} & \textbf{Vai trò trong hệ thống Đề 06} \\
+\textbf{Thành phần / Gói} & \textbf{\color{black}Phiên bản} & \textbf{Vai trò trong hệ thống Đề 06} \\
 \midrule
-\textbf{Java SE Development Kit} & {\color{daured}JDK 17+ / 25} & Ngôn ngữ lập trình chính (\texttt{record}, \texttt{enum}, \texttt{switch}, Text Block) \\
-\textbf{\texttt{java.net}} & {\color{daured}Java Stdlib} & Giao tiếp mạng TCP Client--Server (\texttt{ServerSocket}, \texttt{Socket}) \\
-\textbf{\texttt{java.util.concurrent}} & {\color{daured}Java Stdlib} & Bể luồng \texttt{ExecutorService}, \texttt{ScheduledExecutorService}, \texttt{ConcurrentHashMap}, \texttt{CountDownLatch} \\
-\textbf{\texttt{java.util.stream}} & {\color{daured}Java Stdlib} & Xử lý truy vấn \texttt{anyMatch}, \texttt{noneMatch}, thống kê \texttt{Collectors.groupingBy} \\
-\textbf{\texttt{java.nio.file} \& \texttt{java.io}} & {\color{daured}Java Stdlib} & Đọc/ghi tệp CSV và TXT định kỳ trong khối \texttt{try-with-resources} \\
-\textbf{Git \& Eclipse IDE} & {\color{daured}2026} & Quản lý lịch sử phiên bản (\texttt{git log --stat}) và đóng gói \texttt{jar} \\
+\textbf{Java SE Development Kit} & {\color{black}JDK 17+ / 25} & Ngôn ngữ lập trình chính (\texttt{record}, \texttt{enum}, \texttt{switch}, Text Block) \\
+\textbf{\texttt{java.net}} & {\color{black}Java Stdlib} & Giao tiếp mạng TCP Client--Server (\texttt{ServerSocket}, \texttt{Socket}) \\
+\textbf{\texttt{java.util.concurrent}} & {\color{black}Java Stdlib} & Bể luồng \texttt{ExecutorService}, \texttt{ScheduledExecutorService}, \texttt{ConcurrentHashMap}, \texttt{CountDownLatch} \\
+\textbf{\texttt{java.util.stream}} & {\color{black}Java Stdlib} & Xử lý truy vấn \texttt{anyMatch}, \texttt{noneMatch}, thống kê \texttt{Collectors.groupingBy} \\
+\textbf{\texttt{java.nio.file} \& \texttt{java.io}} & {\color{black}Java Stdlib} & Đọc/ghi tệp CSV và TXT định kỳ trong khối \texttt{try-with-resources} \\
+\textbf{Git \& Eclipse IDE} & {\color{black}2026} & Quản lý lịch sử phiên bản (\texttt{git log --stat}) và đóng gói \texttt{jar} \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -496,8 +501,8 @@ Kiến trúc luồng xử lý tổng thể của hệ thống được trình b�
     \draw[arr] (client) -- (pool);
     \draw[arr] (pool) -- (lock);
     \draw[arr] (lock) -- (check);
-    \draw[arr] (check) |- node[above, pos=0.7, font=\scriptsize\color{memside}]{không trùng} (ok);
-    \draw[arr] (check) |- node[below, pos=0.7, font=\scriptsize\color{daured}]{có trùng} (err);
+    \draw[arr] (check) |- node[above, pos=0.7, font=\scriptsize\color{black}]{không trùng} (ok);
+    \draw[arr] (check) |- node[below, pos=0.7, font=\scriptsize\color{black}]{có trùng} (err);
 \end{tikzpicture}%
 }
 \caption{Sơ đồ luồng xử lý yêu cầu xếp lịch đồng thời qua mạng TCP.}
@@ -513,7 +518,7 @@ Kiến trúc luồng xử lý tổng thể của hệ thống được trình b�
 ]
     % Hàng 1: ThuTrongTuan, KhungGio, Phong (cách nhau rộng rãi)
     \node[classbox, text width=4.2cm] (thu) at (0, 5.6) {
-        \textbf{\color{daured}\guillemotleft enum\guillemotright\ ThuTrongTuan}\\[2pt]
+        \textbf{\color{black}\guillemotleft enum\guillemotright\ ThuTrongTuan}\\[2pt]
         \rule{4.1cm}{0.3pt}\\[2pt]
         - soThu: int\\
         - tenHienThi: String\\
@@ -521,7 +526,7 @@ Kiến trúc luồng xử lý tổng thể của hệ thống được trình b�
     };
 
     \node[classbox, text width=4.8cm] (khunggio) at (6.0, 5.6) {
-        \textbf{\color{daured}\guillemotleft record\guillemotright\ KhungGio}\\[2pt]
+        \textbf{\color{black}\guillemotleft record\guillemotright\ KhungGio}\\[2pt]
         \rule{4.7cm}{0.3pt}\\[2pt]
         + thu: ThuTrongTuan\\
         + tietBatDau, tietKetThuc: int\\
@@ -530,7 +535,7 @@ Kiến trúc luồng xử lý tổng thể của hệ thống được trình b�
     };
 
     \node[classbox, text width=4.4cm] (phong) at (12.2, 5.6) {
-        \textbf{\color{daunavy}Phong} \textit{(Key của Map)}\\[2pt]
+        \textbf{\color{black}Phong} \textit{(Key của Map)}\\[2pt]
         \rule{4.3cm}{0.3pt}\\[2pt]
         - maPhong, toaNha: String\\
         - sucChua: int\\
@@ -540,7 +545,7 @@ Kiến trúc luồng xử lý tổng thể của hệ thống được trình b�
 
     % Hàng 2: TrungLichException, Lich, QuanLyThoiKhoaBieu
     \node[classbox, text width=4.2cm] (ex) at (0, 2.3) {
-        \textbf{\color{daured}TrungLichException}\\[2pt]
+        \textbf{\color{black}TrungLichException}\\[2pt]
         \rule{4.1cm}{0.3pt}\\[2pt]
         - loaiTrung: String\\
         - lichBiTrung: Lich\\
@@ -549,7 +554,7 @@ Kiến trúc luồng xử lý tổng thể của hệ thống được trình b�
     };
 
     \node[classbox, text width=4.8cm] (lich) at (6.0, 2.3) {
-        \textbf{\color{daured}\guillemotleft record\guillemotright\ Lich}\\[2pt]
+        \textbf{\color{black}\guillemotleft record\guillemotright\ Lich}\\[2pt]
         \rule{4.7cm}{0.3pt}\\[2pt]
         + maKhoa, maLopHocPhan: String\\
         + tenMonHoc, giangVien: String\\
@@ -559,7 +564,7 @@ Kiến trúc luồng xử lý tổng thể của hệ thống được trình b�
     };
 
     \node[classbox, text width=4.8cm] (service) at (12.2, 2.3) {
-        \textbf{\color{daunavy}QuanLyThoiKhoaBieu}\\[2pt]
+        \textbf{\color{black}QuanLyThoiKhoaBieu}\\[2pt]
         \rule{4.7cm}{0.3pt}\\[2pt]
         - \textbf{lichTheoPhong: Map<Phong, List>}\\
         - boLapLich: ScheduledExecutorService\\
@@ -570,7 +575,7 @@ Kiến trúc luồng xử lý tổng thể của hệ thống được trình b�
 
     % Hàng 3: ThoiKhoaBieuServer, ClientHandler
     \node[classbox, text width=4.8cm] (server) at (3.2, -1.0) {
-        \textbf{\color{daunavy}ThoiKhoaBieuServer}\\[2pt]
+        \textbf{\color{black}ThoiKhoaBieuServer}\\[2pt]
         \rule{4.7cm}{0.3pt}\\[2pt]
         - port: int = 5006\\
         - beLuongKhach: ExecutorService\\
@@ -578,7 +583,7 @@ Kiến trúc luồng xử lý tổng thể của hệ thống được trình b�
     };
 
     \node[classbox, text width=5.0cm] (handler) at (10.2, -1.0) {
-        \textbf{\color{daunavy}ClientHandler implements Runnable}\\[2pt]
+        \textbf{\color{black}ClientHandler implements Runnable}\\[2pt]
         \rule{4.9cm}{0.3pt}\\[2pt]
         - socket: Socket\\
         - quanLy: QuanLyThoiKhoaBieu\\
@@ -610,7 +615,7 @@ Dữ liệu thời khoá biểu được lưu trữ bền vững dưới dạng 
 \footnotesize
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.4cm} >{\raggedright\arraybackslash}p{4.8cm} >{\raggedright\arraybackslash}p{4.6cm} >{\raggedright\arraybackslash}p{2.8cm}@{}}
 \toprule
-\textbf{Mã lệnh} & \textbf{\color{daured}Cú pháp gửi từ Máy khách} & \textbf{\color{daured}Xử lý tại Máy chủ} & \textbf{\color{daured}Mã phản hồi} \\
+\textbf{Mã lệnh} & \textbf{\color{black}Cú pháp gửi từ Máy khách} & \textbf{\color{black}Xử lý tại Máy chủ} & \textbf{\color{black}Mã phản hồi} \\
 \midrule
 \textbf{THEM} & \texttt{THEM|Khoa|Lop|Mon|}\newline \texttt{Phong|GV|Thu|BD|KT} & Khóa theo phòng, kiểm tra \texttt{anyMatch}, lưu hoặc trả gợi ý & \texttt{OK} hoặc \texttt{CONFLICT} \\
 \addlinespace
@@ -784,7 +789,7 @@ Chương này đối chiếu kết quả đạt được với mục tiêu đề
 \footnotesize
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{1.2cm} >{\raggedright\arraybackslash}p{4.2cm} >{\raggedright\arraybackslash}p{4.4cm} >{\raggedright\arraybackslash}p{4.6cm}@{}}
 \toprule
-\textbf{Mã ca} & \textbf{\color{daured}Kịch bản kiểm thử} & \textbf{\color{daured}Đầu vào (Giao thức TCP)} & \textbf{\color{daured}Kết quả thực tế} \\
+\textbf{Mã ca} & \textbf{\color{black}Kịch bản kiểm thử} & \textbf{\color{black}Đầu vào (Giao thức TCP)} & \textbf{\color{black}Kết quả thực tế} \\
 \midrule
 \textbf{TC01} & 3 Khoa thêm lịch đồng thời vào cùng Phòng \texttt{A201} & 3 luồng bắn \texttt{THEM} qua \texttt{CountDownLatch} (Thứ 3, tiết 1--3, 2--4, 3--5) & Đúng 1 Khoa thành công; 2 Khoa bị chặn \texttt{TRUNG\_PHONG} + gợi ý \texttt{THU\_3(6-8)} \\
 \addlinespace
@@ -817,7 +822,7 @@ Bảng \ref{tab:division} trình bày phân công công việc và hệ số đ�
 \footnotesize
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.4cm} >{\raggedright\arraybackslash}p{5.2cm} >{\raggedright\arraybackslash}p{4.2cm} >{\raggedright\arraybackslash}p{1.6cm}@{}}
 \toprule
-\textbf{Thành viên} & \textbf{\color{daured}Nội dung công việc phụ trách} & \textbf{\color{daured}Tệp mã nguồn} & \textbf{\color{daured}Tỷ lệ} \\
+\textbf{Thành viên} & \textbf{\color{black}Nội dung công việc phụ trách} & \textbf{\color{black}Tệp mã nguồn} & \textbf{\color{black}Tỷ lệ} \\
 \midrule
 \textbf{Trần Quang Thành}\newline MSSV: \texttt{2451220014} &
 Thiết kế tầng Model (\texttt{ThuTrongTuan}, \texttt{record KhungGio}, \texttt{Phong}, \texttt{record Lich}), ngoại lệ \texttt{TrungLichException}, tầng dịch vụ \texttt{QuanLyThoiKhoaBieu} (\texttt{synchronized} theo phòng, \texttt{anyMatch}, gợi ý khung giờ thay thế). &
@@ -925,7 +930,7 @@ java -Dfile.encoding=UTF-8 -jar thoi-khoa-bieu.jar client localhost 5006
 
 \section*{B. Bảng tự kiểm trước khi nộp}
 Nhóm 15 đã kiểm tra và đánh dấu xác nhận toàn bộ các tiêu chí trước khi nộp gói \texttt{AJP201\_Nhom15\_De06.zip}:
-\begin{itemize}[label={\color{daured}$\boxtimes$}, itemsep=4pt]
+\begin{itemize}[label={\color{black}$\boxtimes$}, itemsep=4pt]
     \item Sản phẩm chạy được trên máy khác qua tệp \texttt{thoi-khoa-bieu.jar}, chỉ dùng thư viện chuẩn JDK 17+.
     \item Đã chạy thử kịch bản demo đa luồng và chế độ nhập trực tiếp trên đúng môi trường sẽ dùng khi bảo vệ.
     \item Mã nguồn nằm trên kho \texttt{git}, tệp \texttt{git-log.txt} thể hiện lịch sử commit trải đều từ Tuần 5 đến Tuần 11.
@@ -951,7 +956,7 @@ Nhóm 15 đã kiểm tra và đánh dấu xác nhận toàn bộ các tiêu chí
 \vspace{0.8cm}
 \noindent
 \begin{minipage}[t]{0.48\textwidth}
-    {\large\bfseries\color{daured} Điểm số}\\[0.4cm]
+    {\large\bfseries\color{black} Điểm số}\\[0.4cm]
     \textbf{Trần Quang Thành (2451220014):}\\
     Bằng số: \dotfill\\
     Bằng chữ: \dotfill\\[0.4cm]
