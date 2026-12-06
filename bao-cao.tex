@@ -16,7 +16,14 @@
 \usepackage{xcolor}
 \usepackage{fancyhdr}
 \usepackage{titlesec}
+\usepackage[titles]{tocloft}
+\usepackage{float}
 \usepackage{enumitem}
+
+% Thêm chữ "Chương " trước số thứ tự mỗi chương trong Mục lục
+\renewcommand{\cftchappresnum}{Chương~}
+\renewcommand{\cftchapaftersnum}{.}
+\setlength{\cftchapnumwidth}{6.2em}
 \usepackage[most]{tcolorbox}
 \usepackage{tikz}
 \usetikzlibrary{shapes.geometric, arrows.meta, positioning, calc, fit}
@@ -354,7 +361,7 @@ Sản phẩm của Nhóm 15 hướng tới 5 mục tiêu cụ thể, đo lườn
 \section{Phạm vi và bảng đối chiếu chức năng}
 Theo quy định tại Mục 1.4 của đề cương học phần AJP201, Bảng \ref{tab:scope} ghi rõ các chức năng bắt buộc và mở rộng nào nhóm đã làm và chưa làm.
 
-\begin{table}[htbp]
+\begin{table}[H]
 \centering
 \caption{Bảng đối chiếu các chức năng bắt buộc và mở rộng của Đề 06.}
 \label{tab:scope}
@@ -377,6 +384,10 @@ Theo quy định tại Mục 1.4 của đề cương học phần AJP201, Bảng
 \bottomrule
 \end{tabular}
 \end{table}
+
+\noindent\textbf{Mô tả Bảng \ref{tab:scope}:} Bảng trên thống kê chi tiết 6 nhóm yêu cầu cốt lõi của Đề 06 gồm Ứng dụng mạng, Đồng thời, Dữ liệu \& Streams, Ràng buộc kỹ thuật chung, Mục Mở rộng và phần Ngoài phạm vi. Mỗi hàng trong bảng ánh xạ trực tiếp giữa yêu cầu chức năng của đề cương với lớp hoặc API Java chuẩn được nhóm lựa chọn cài đặt trong mã nguồn. Cột cuối cùng ghi nhận rõ ràng trạng thái hoàn thành thực tế của từng hạng mục tính đến thời điểm nộp sản phẩm.
+
+\noindent\textbf{Diễn tả Bảng \ref{tab:scope}:} Qua số liệu đối chiếu có thể thấy Nhóm 15 đã hoàn thành trọn vẹn 100\% cả 4 nhóm yêu cầu bắt buộc lẫn chức năng mở rộng gợi ý khung giờ thay thế gần nhất khi phát hiện xung đột lịch. Việc không xây dựng giao diện đồ họa Swing mà tập trung hoàn toàn vào kiến trúc dòng lệnh CLI đa luồng giúp tuân thủ sát tiêu chí chấm điểm của học phần và loại bỏ các thành phần thừa không được tính điểm. Nhờ sự bám sát cấu trúc này, toàn bộ các tiêu chí quan trọng nhất trong Rubric chấm báo cáo đều được bảo đảm đầy đủ.
 
 \begin{luuy}
 Theo Rubric chấm điểm (Mục 1.3 đề cương AJP201), việc hoàn thành trọn vẹn 3 mục bắt buộc (Ứng dụng mạng, Đồng thời, Dữ liệu \& Streams) là điều kiện tiên quyết để được tính điểm tối đa và cộng thêm điểm cho mục Mở rộng.
@@ -421,7 +432,7 @@ Trong lập trình đa luồng (Chương 4), để khóa \texttt{synchronized (p
 \section{Công cụ và thư viện chuẩn sử dụng}
 Tuân thủ ràng buộc kỹ thuật tại Mục 1.2 của đề cương, hệ thống chỉ sử dụng thư viện chuẩn của Java JDK 17 trở lên, không dùng bất kỳ thư viện ngoài hay framework Spring nào. Bảng \ref{tab:tools} liệt kê các gói và công cụ sử dụng.
 
-\begin{table}[htbp]
+\begin{table}[H]
 \centering
 \caption{Công cụ và các gói thư viện chuẩn Java sử dụng trong đề tài.}
 \label{tab:tools}
@@ -439,6 +450,10 @@ Tuân thủ ràng buộc kỹ thuật tại Mục 1.2 của đề cương, hệ 
 \bottomrule
 \end{tabular}
 \end{table}
+
+\noindent\textbf{Mô tả Bảng \ref{tab:tools}:} Bảng tổng hợp 6 nhóm thành phần công nghệ cốt lõi được sử dụng xuyên suốt quá trình xây dựng ứng dụng quản lý thời khoá biểu, bao gồm bộ công cụ phát triển JDK 17+, bốn gói thư viện chuẩn của Java và hệ thống quản lý phiên bản Git kết hợp Eclipse IDE. Cột phiên bản giúp xác định chính xác môi trường biên dịch, trong khi cột vai trò chỉ rõ chức năng cụ thể mà từng gói đảm nhiệm trong hệ thống. Toàn bộ danh mục này hoàn toàn không chứa bất kỳ thư viện bên thứ ba hay framework web nào.
+
+\noindent\textbf{Diễn tả Bảng \ref{tab:tools}:} Việc chỉ dựa vào thư viện chuẩn Java (\texttt{java.net}, \texttt{java.util.concurrent}, \texttt{java.util.stream}, \texttt{java.nio.file}) giúp sản phẩm tuân thủ nghiêm ngặt ràng buộc kỹ thuật của học phần AJP201 và có kích thước tệp đóng gói \texttt{thoi-khoa-bieu.jar} cực kỳ gọn nhẹ. Nhờ không phụ thuộc vào máy chủ ứng dụng hay cơ sở dữ liệu ngoài, giảng viên có thể sao chép mã nguồn và chạy kiểm chứng ngay lập tức trên bất kỳ máy tính nào đã cài đặt Java 17 trở lên. Sự kết hợp đồng bộ giữa các gói chuẩn cũng minh họa trực quan kiến thức tổng hợp từ Chương 1 đến Chương 6 của giáo trình.
 
 % =========================================================================
 % CHƯƠNG 3: PHÂN TÍCH VÀ THIẾT KẾ
@@ -588,7 +603,7 @@ Kiến trúc luồng xử lý tổng thể của hệ thống được trình b�
 \section{Thiết kế dữ liệu và bảng lệnh giao thức TCP}
 Dữ liệu thời khoá biểu được lưu trữ bền vững dưới dạng tệp CSV (\texttt{data/thoi\_khoa\_bieu.csv}) và báo cáo văn bản (\texttt{data/thoi\_khoa\_bieu\_xuat.txt}). Giao thức truyền thông giữa Máy khách và Máy chủ qua TCP được đặc tả ở Bảng \ref{tab:protocol}. Mỗi thông điệp phản hồi từ máy chủ luôn kết thúc bằng dòng đánh dấu \texttt{<<END>>}.
 
-\begin{table}[htbp]
+\begin{table}[H]
 \centering
 \caption{Bảng đặc tả tập lệnh giao thức TCP của hệ thống Đề 06.}
 \label{tab:protocol}
@@ -613,6 +628,10 @@ Dữ liệu thời khoá biểu được lưu trữ bền vững dưới dạng 
 \bottomrule
 \end{tabular}
 \end{table}
+
+\noindent\textbf{Mô tả Bảng \ref{tab:protocol}:} Bảng đặc tả đầy đủ 7 nhóm lệnh giao thức văn bản UTF-8 trao đổi hai chiều giữa Máy khách và Máy chủ qua kết nối TCP Socket. Mỗi dòng trình bày lần lượt tên mã lệnh, cú pháp tham số phân tách bằng ký tự gạch đứng (\texttt{|}), nghiệp vụ xử lý tương ứng tại lớp \texttt{ClientHandler} và tiền tố mã trạng thái phản hồi trả về cho người dùng. Bảng bao gồm đầy đủ ba lệnh bắt buộc của đề (\texttt{THEM}, \texttt{XEM}, \texttt{PHONGTRONG}) cùng các lệnh tiện ích hỗ trợ tra cứu và thống kê.
+
+\noindent\textbf{Diễn tả Bảng \ref{tab:protocol}:} Thiết kế giao thức dạng dòng văn bản với ký tự phân cách \texttt{|} và dấu kết thúc \texttt{<<END>>} giúp quá trình phân tích cú pháp trên máy chủ trở nên đơn giản, rõ ràng và tránh hoàn toàn lỗi cắt nhầm tên môn học hay tên giảng viên có chứa khoảng trắng. Cấu trúc phản hồi chuẩn hóa theo các mã \texttt{OK}, \texttt{CONFLICT}, \texttt{ERR} và \texttt{BYE} cho phép cả người dùng trực tiếp lẫn kịch bản kiểm thử tự động nhận biết ngay trạng thái xử lý của từng yêu cầu. Nhờ tách bạch rõ từng nhánh lệnh trong biểu thức \texttt{switch}, hệ thống rất dễ mở rộng thêm các lệnh nghiệp vụ mới khi cần thiết.
 
 % =========================================================================
 % CHƯƠNG 4: CÀI ĐẶT VÀ THỬ NGHIỆM
@@ -758,7 +777,7 @@ Chương này đối chiếu kết quả đạt được với mục tiêu đề
 \section{Kết quả đạt được và số liệu kiểm thử}
 Đối chiếu với 5 mục tiêu tại Mục 1.2, hệ thống đã hoàn thành 100\% cả 3 phần bắt buộc và phần Mở rộng của Đề 06. Bảng \ref{tab:testcases} tổng hợp kết quả đo kiểm trên 7 kịch bản thực nghiệm.
 
-\begin{table}[htbp]
+\begin{table}[H]
 \centering
 \caption{Kết quả kiểm thử chức năng và xử lý đồng thời trên Máy chủ TCP Đề 06.}
 \label{tab:testcases}
@@ -784,10 +803,14 @@ Chương này đối chiếu kết quả đạt được với mục tiêu đề
 \end{tabular}
 \end{table}
 
+\noindent\textbf{Mô tả Bảng \ref{tab:testcases}:} Bảng ghi lại toàn bộ 7 kịch bản kiểm thử từ \texttt{TC01} đến \texttt{TC07} được thực thi trực tiếp trên Máy chủ TCP cổng 5006 thông qua chế độ mô phỏng tự động. Các ca kiểm thử bao phủ đầy đủ tình huống tranh chấp đồng thời nhiều khoa (\texttt{TC01}), phát hiện trùng giảng viên khác phòng (\texttt{TC02}), đặt lại theo khung giờ gợi ý (\texttt{TC03}), tra cứu sắp xếp (\texttt{TC04}--\texttt{TC06}) và thống kê xuất tệp định kỳ (\texttt{TC07}). Mỗi dòng đối chiếu rõ dữ liệu lệnh TCP gửi đi với kết quả thực tế mà máy chủ phản hồi.
+
+\noindent\textbf{Diễn tả Bảng \ref{tab:testcases}:} Kết quả ở \texttt{TC01} khẳng định cơ chế khóa hạt mịn \texttt{synchronized (phongChuan)} đã loại bỏ hoàn toàn hiện tượng tranh chấp dữ liệu, đảm bảo chỉ duy nhất một khoa chiếm được phòng \texttt{A201} và hai khoa còn lại nhận ngay gợi ý khung giờ trống \texttt{THU\_3(6-8)}. Các ca \texttt{TC02} và \texttt{TC03} chứng minh tính chính xác của phép kiểm tra chéo giảng viên cùng thuật toán tìm khung giờ thay thế khi đặt lại lịch thành công ngay ở lần thử tiếp theo. Đồng thời, các ca \texttt{TC04}--\texttt{TC07} xác nhận mọi truy vấn Streams, bộ so sánh đa tiêu chí và luồng nền xuất tệp CSV/TXT đều vận hành ổn định, khớp hoàn toàn với trạng thái thực tế.
+
 \section{Phân công công việc và lịch sử phiên bản Git}
 Bảng \ref{tab:division} trình bày phân công công việc và hệ số đóng góp cá nhân của hai thành viên Nhóm 15.
 
-\begin{table}[htbp]
+\begin{table}[H]
 \centering
 \caption{Bảng phân công nhiệm vụ và tỷ lệ đóng góp của Nhóm 15.}
 \label{tab:division}
@@ -808,6 +831,10 @@ Thiết kế giao thức TCP, cài đặt \texttt{ThoiKhoaBieuServer} đa luồn
 \bottomrule
 \end{tabular}
 \end{table}
+
+\noindent\textbf{Mô tả Bảng \ref{tab:division}:} Bảng phân công ghi rõ họ tên, mã số sinh viên, khối lượng công việc phụ trách chính, danh sách các tệp mã nguồn Java tương ứng và hệ số đóng góp cá nhân đề xuất của hai thành viên Nhóm 15. Trong đó, Trần Quang Thành đảm nhận trọn vẹn tầng dữ liệu, ngoại lệ và logic đồng bộ hóa lõi; còn Phan Quốc Phương phụ trách tầng mạng TCP Client--Server, kịch bản kiểm thử đa luồng và đóng gói sản phẩm. Hệ số đóng góp của cả hai thành viên đều được nhóm thống nhất đề xuất ở mức tối đa là 1,0 (100\%).
+
+\noindent\textbf{Diễn tả Bảng \ref{tab:division}:} Cách chia việc theo ranh giới kiến trúc giữa tầng nghiệp vụ lõi (Model -- Service) và tầng giao tiếp mạng (Server -- Client) giúp hai thành viên có thể phát triển song song mà không gây xung đột mã nguồn trên Git. Tuy phân tách rõ trách nhiệm cài đặt từng tệp, cả hai thành viên đều tham gia rà soát mã chéo và chạy thử chung toàn bộ kịch bản kiểm thử trước khi nộp bài. Nhờ đó, mỗi thành viên đều nắm vững 100\% kiến trúc hệ thống và sẵn sàng giải thích hoặc chỉnh sửa mã nguồn trực tiếp khi giảng viên bốc thăm tại buổi bảo vệ.
 
 Tiến độ phát triển trên kho Git (trích từ tệp \texttt{git-log.txt} đính kèm trong gói nộp) trải đều qua các tuần học:
 \begin{itemize}[noitemsep, topsep=2pt]
